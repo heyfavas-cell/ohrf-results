@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Recompute the qaoa result from data/qaoa/results.csv, with the standard library only. Run from the repo root:
+"""Recompute the published figures from data/, with the standard library only. Run from the repo root:
 
     python check_results.py
 
-It applies the pre-registered rule, checks every number against the reported figures, checks the circuits against the
-manifest, the frozen search configuration against its timestamped hash, and every file against SHA256SUMS.
+Result 1: applies the pre-registered rule to data/qaoa/results.csv, checks every number against the reported figures,
+the circuits against the manifest and the frozen search configuration against its timestamped hash.
+Result 1 also: the timed runs in data/qaoa/runs.csv against the record's 27.032 hours, the 3,221 PC-guard refusals
+(by phase, and block 6 by attempt) and the exploratory passes' counts.
+Result 2: applies the audit's rule to its ledger, recomputing each tolerance flag from the distance, the reproducer's
+gate count and the frozen tolerance; checks the 40 base circuits against bases.json; recomputes the addendum (the
+PyZX positive control) from its data.
+Result 4: re-applies the pre-registered outcome classes to the Quasar rows, recomputes the counts and the re-check.
+Result 5: recounts the survey's Table 2 and its separate group from data/survey/papers.csv.
+Every file is checked against SHA256SUMS, and every file must be listed there.
 """
 import csv
 import hashlib
@@ -13,6 +21,7 @@ import math
 import random
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 SEED, N = 20261028, 10000  # frozen in the pre-registered parameters
@@ -41,6 +50,173 @@ def stats(rows, first, second):
 def text_hash(text):
     keep = [line for line in text.splitlines() if not re.match(r"\s*(measure|barrier|creg)\b", line)]
     return hashlib.sha256(("\n".join(keep) + "\n").encode()).hexdigest()
+
+
+EQUIVALENT = {"equivalent", "equivalent_up_to_phase", "equivalent_up_to_global_phase"}
+
+
+def jsonl(path):
+    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def rows_of(path):
+    return list(csv.DictReader(open(path, encoding="utf-8")))
+
+
+def verdict(same, text):
+    print(f"{text}  {'matches' if same else 'DIFFERS FROM THE REPORT'}")
+    return bool(same)
+
+
+def pyzx_kind(row):
+    """The audit's rule (code/qopt_audit/oracle.py, observe) applied to the fields of one row."""
+    if row["kind"] == "crash":
+        return "crash"
+    if row["qcec"] in EQUIVALENT:
+        return "verified"
+    if row["qcec"] != "not_equivalent":
+        return "unverified"
+    distance = row["distance"]
+    if row["confirmations"] < 2 or row["second_opinion"] != "not_equivalent" or (distance is not None and distance <= 1e-9):
+        return "oracle_disagreement"
+    return "wrong_output"
+
+
+def check_pyzx():
+    """Result 2, addendum: the PyZX positive control, 100 cases, `basic_optimization` at 0.10.7 and 0.10.8."""
+    ok = True
+    base = "data/audit/positive_control/"
+    basic = {}
+    for version, expect in (("0.10.7", {"verified": 47, "unverified": 7, "wrong_output": 32, "oracle_disagreement": 14}),
+                            ("0.10.8", {"verified": 69, "unverified": 31})):
+        rows = jsonl(f"{base}pyzx-{version}.jsonl")
+        mine = [r for r in rows if r["config"] == "pyzx-basic-optimization"]
+        full = Counter(r["kind"] for r in rows if r["config"] == "pyzx-full-optimize")
+        derived = [pyzx_kind(r) for r in mine]
+        same = (all(d == r["kind"] for d, r in zip(derived, mine)) and Counter(derived) == Counter(expect)
+                and len(mine) == 100 and {r["pyzx"] for r in rows} == {version}
+                and full == Counter({"crash": 89, "verified": 11}))
+        ok &= verdict(same, f"PyZX {version}, basic_optimization, 100 cases: {dict(Counter(derived))}; full_optimize {dict(full)}")
+        basic[version] = {r["index"]: (r, d) for r, d in zip(mine, derived)}
+        dense = json.load(open(f"{base}dense-{version}.json", encoding="utf-8"))["checked"]
+        unverified = {i for i, (_r, d) in basic[version].items() if d == "unverified"}
+        round_ok = all(c["equivalent_to_rounding"] and c["distance"] <= c["limit"] for c in dense)
+        ok &= verdict(round_ok and {c["index"] for c in dense} == unverified,
+                      f"  dense check: {len(dense)} undecided outputs, each within the tolerance of its gate count")
+    old, new = basic["0.10.7"], basic["0.10.8"]
+    flagged = [i for i, (r, _d) in old.items() if r["qcec"] == "not_equivalent"]
+    counted = [i for i in flagged if old[i][1] == "wrong_output"]
+    missed = Counter(old[i][0]["second_opinion"] for i in flagged if old[i][1] != "wrong_output")
+    again = Counter(new[i][1] for i in flagged)
+    same = (len(flagged) == 46 and len(counted) == 32 and missed == Counter({"no_information": 12, "hard_timeout": 2})
+            and again == Counter({"verified": 22, "unverified": 24})
+            and not [i for i, (r, _d) in new.items() if r["qcec"] == "not_equivalent"]
+            and all(old[i][0]["distance"] > 1.69 for i in flagged))
+    ok &= verdict(same, f"PyZX 0.10.7: QCEC flagged {len(flagged)} of 46 known-bad outputs; the counted rule caught {len(counted)} of 46 "
+                        f"({round(100 * len(counted) / len(flagged))}%); on 0.10.8 the same cases give {dict(again)}, none flagged")
+    return ok
+
+
+def quasar_outcome(row):
+    """The pre-registered outcome classes (preregistrations/quasar-output-audit.md, section 4) from the stage labels."""
+    labels = [row["A_label"], row["B_label"], row["S_label"]]
+    if "not_equivalent" in labels:
+        return "not_equivalent"
+    if row["A_label"] in EQUIVALENT or row["B_label"] in EQUIVALENT:
+        return "proven_equivalent"
+    if row["S_label"] == "probably_equivalent":
+        return "probably_equivalent"
+    return "unresolved"
+
+
+def check_quasar():
+    """Result 4: the Quasar output audit, 201 pairs checked with QCEC 3.11.0."""
+    base = "data/quasar/"
+    rows = rows_of(f"{base}results.csv")
+    first = rows_of(f"{base}results_firstpass.csv")
+    derived = [quasar_outcome(r) for r in rows]
+    counts = Counter(derived)
+    want = Counter({"proven_equivalent": 193, "not_equivalent": 8})
+    ok = verdict(counts == want and derived == [r["outcome"] for r in rows] and len({(r["case"], r["output_file"]) for r in rows}) == 201,
+                 f"Quasar audit, {len(rows)} pairs: proven equivalent {counts['proven_equivalent']}, probably equivalent "
+                 f"{counts['probably_equivalent']}, not equivalent {counts['not_equivalent']}, unresolved {counts['unresolved']}")
+    conflict = [r for r in rows if "not_equivalent" in (r["A_label"], r["B_label"], r["S_label"])
+                and (r["A_label"] in EQUIVALENT or r["B_label"] in EQUIVALENT)]
+    worst = {}
+    rank = ["proven_equivalent", "probably_equivalent", "unresolved", "not_equivalent"]
+    for r, d in zip(rows, derived):
+        worst[r["case"]] = max(worst.get(r["case"], d), d, key=rank.index)
+    per_case = Counter(worst.values())
+    ok &= verdict(not conflict and per_case == Counter({"proven_equivalent": 168, "not_equivalent": 8}),
+                  f"  per case (worst pair): {dict(per_case)}; stage conflicts {len(conflict)}")
+    bad = [r for r, d in zip(rows, derived) if d == "not_equivalent"]
+    disagree = [r for r in rows if (r["outcome"] != "not_equivalent") == (r["M2_equal"] == "False")]
+    independent = sum(r["M2_independent"] == "True" for r in bad)
+    ok &= verdict(len(bad) == 8 and all(r["M2_equal"] == "False" for r in bad) and independent == 7
+                  and len(disagree) == 9 and all(r["case"].startswith("TFIM_step_") for r in disagree)
+                  and {r["case"] for r in disagree} == {r["case"] for r in rows if r["m1_m2_disagree"] == "True"},
+                  f"  second method: agrees on {len(bad)} not-equivalent pairs (independent of QCEC on {independent}), "
+                  f"disagrees with QCEC on {len(disagree)} pairs (all TFIM)")
+    repaired = {(r["case"], r["output_file"]) for r in rows if r["repaired_register"] == "True"}
+    unresolved = {(r["case"], r["output_file"]) for r in first if quasar_outcome(r) == "unresolved"}
+    ok &= verdict(len(first) == 201 and Counter(quasar_outcome(r) for r in first) == Counter({"proven_equivalent": 188, "not_equivalent": 8, "unresolved": 5})
+                  and repaired == unresolved and len(repaired) == 5,
+                  "  first pass: 5 pairs unresolved on a register name, all proven equivalent after the registered repair")
+    summary = json.load(open(f"{base}summary.json", encoding="utf-8"))
+    ok &= verdict(summary["pairs"] == 201 and summary["cases"] == 176 and summary["disagreements"] == 9
+                  and summary["per_pair_outcome"] == dict(counts) and summary["per_case_worst_outcome"] == dict(per_case),
+                  "  summary.json against the rows")
+    control = json.load(open(f"{base}control_results.json", encoding="utf-8"))["results"]
+    below = [c for c in control if c["mutant"] in ("m5_rz_1e-9", "m6_rz_1e-12")]
+    must = [c for c in control if c["in_range"] and c not in below]
+    ok &= verdict(len(control) == 69 and len(must) == 45 and all(c["m1_class"] == "not_equivalent" for c in must)
+                  and len(below) == 20 and all(c["m1_class"] == "proven_equivalent" for c in below),
+                  f"  positive control: {len(control)} cases, {sum(c['m1_class'] == 'not_equivalent' for c in must)} of {len(must)} "
+                  f"that must be flagged are flagged; {len(below)} faults of 1e-9 or 1e-12 not flagged")
+    # Addendum 2 (post hoc): the re-check of the 8 pairs
+    pairs = json.load(open(f"{base}recheck_reorder.json", encoding="utf-8"))
+    extra = json.load(open(f"{base}recheck_extra.json", encoding="utf-8"))
+    structure = [p["structure"] for p in pairs["pairs"].values()]
+    plain = all(s["in"]["qregs"] == s["out"]["qregs"] and s["same_active_set"]
+                and all(s[w][k] == 0 for w in ("in", "out") for k in ("measure", "reset", "barrier", "if")) for s in structure)
+    diagonal = [n for n, e in extra.items() if "max_offdiag_of_Uin_dagger_Uout" in e and e["max_offdiag_of_Uin_dagger_Uout"] < 1e-14
+                and len(e["distinct_relative_phases_over_pi"]) == 2]
+    not_diag = [n for n, p in pairs["pairs"].items() if p.get("input_side_monomial") and not p["input_side_monomial"]["monomial"]]
+    basis = [n for n, e in extra.items() if "basis_inputs" in e and all(abs(b["overlap_abs"] - 1) < 1e-9 for b in e["basis_inputs"])]
+    tfim = [t["max_elem_diff"] for t in pairs["tfim"].values()]
+    ok &= verdict(len(structure) == 8 and plain and len(diagonal) == 3 and len(not_diag) == 3 and basis == ["tof_10__total_step11"]
+                  and len(tfim) == 9 and 2.4e-8 <= min(tfim) and max(tfim) <= 2.5e-7,
+                  f"  re-check of the 8: registers, qubits touched and measurements equal in all {len(structure)}; {len(diagonal)} differ by a diagonal phase only, "
+                  f"{len(not_diag)} are not of that kind, 1 is consistent with it, 1 not tested; the 9 TFIM pairs agree at {max(tfim):.1e}")
+    # Later records (2026-11-05, not part of the registered rule): the rewrite-rule check and the version check
+    rules = json.load(open(f"{base}rule_check/rule_check.json", encoding="utf-8"))
+    want = {"rules.txt": (33, 5, 1), "rules_pairwise.txt": (2408, 520, 110), "rules_full.txt": (9011, 0, 1)}
+    kinds = ("exact", "global_phase_only", "unparsed")
+    got = {n: tuple(rules[n]["counts"].get(k, 0) for k in kinds) for n in want}
+    other = sum(v for n in want for k, v in rules[n]["counts"].items() if k not in kinds)  # relative phase or any mismatch
+    ok &= verdict(got == want and other == 0,
+                  f"  rule check: exact / global phase only: {got['rules.txt'][0]} / {got['rules.txt'][1]} in rules.txt, "
+                  f"{got['rules_pairwise.txt'][0]:,} / {got['rules_pairwise.txt'][1]} pairwise, {got['rules_full.txt'][0]:,} / {got['rules_full.txt'][1]} full; "
+                  f"relative phase or other mismatch: {other}")
+    version = json.load(open(f"{base}version_check/compare_versions.json", encoding="utf-8"))
+    files = len({r["case"] for r in rows}) + len({(r["case"], r["output_file"]) for r in rows})
+    same = (version["pair_rows"] == len(rows) == 201 and version["pair_status"] == {"identical": 201}
+            and version["changed_or_missing_pairs"] == [] and version["pair_file_status"] == {"identical": files} and files == 377
+            and all(v["identical"] for v in version["rule_files"].values()) and len(version["rule_files"]) == 4
+            and version["run_files"]["changed"] == 0)
+    ok &= verdict(same, f"  version check (Zenodo 19571754, the version the paper cites): {version['pair_status']['identical']} of {version['pair_rows']} pairs identical, "
+                        f"{version['pair_file_status']['identical']} files, {len(version['rule_files'])} rule files identical")
+    source = json.load(open(f"{base}source.json", encoding="utf-8"))
+    readme = Path("code/quasar_output_audit/README.md").read_text(encoding="utf-8")
+    table = Path("code/quasar_output_audit/FOR_AUTHORS.md").read_text(encoding="utf-8")
+    cited = source["paper_cited_version"]
+    good = (re.fullmatch(r"[0-9a-f]{64}", source["sha256"]) and re.fullmatch(r"[0-9a-f]{32}", cited["md5"])
+            and cited["md5"] in Path("code/quasar_output_audit/version_check/README.md").read_text(encoding="utf-8")
+            and source["md5"] in readme and f"{source['bytes']:,}" in readme
+            and all(r["case"] in table for r in bad))
+    ok &= verdict(good, f"  Quasar artifact (Zenodo {source['zenodo_record']}): size and md5 as in the audit's notes, sha256 recorded "
+                        f"(the archive is not published here, so its hash is not re-computed)")
+    return bool(ok)
 
 
 def main():
@@ -79,10 +255,67 @@ def main():
     print(f"audit ledger: {len(ledger)} rows, {dups} duplicates of known issues, {len(counted)} counted; verdict {'fallback' if not counted else 'needs the full rule'}")
     ok &= len(ledger) == 172 and dups == 170 and not counted
 
+    # The tolerance flag is recomputed, not read: a difference counts only above the reproducer's gate count times the
+    # tool's frozen tolerance (code/qopt_audit/frozen.py, build_ledger.py), and a reproducer may have at most 50 gates.
+    tol = {"qiskit": 1e-05, "tket-swaps": 1e-04, "tket-noswaps": 1e-04, "pyzx": 1e-09}
+    flag_off = [r["id"] for r in ledger
+                if (r["distance"] is None or r["distance"] > r["reproducer_gates"] * tol[r["tool"]]) != r["tolerance_ok"]]
+    big = [r["id"] for r in ledger if r["reproducer_gates"] > 50]
+    print(f"audit ledger tolerance flags recomputed: {len(ledger) - len(flag_off)} of {len(ledger)} agree; reproducers over 50 gates: {len(big)}")
+    ok &= not flag_off and not big
+
+    bases = json.load(open("code/qopt_audit/bases.json", encoding="utf-8"))
+    bad = [b for b, h in bases.items() if text_hash(Path(f"code/qopt_audit/bases/{b}.qasm").read_text(encoding="utf-8")) != h]
+    print(f"audit base circuits against bases.json: {len(bases) - len(bad)} of {len(bases)} match")
+    ok &= not bad and len(bases) == 40
+
+    with open("data/qaoa/runs.csv", encoding="utf-8", newline="") as f:
+        timed = list(csv.DictReader(f))
+    hours = sum(float(r["seconds"]) for r in timed) / 3600
+    print(f"Result 1 timed runs: {len(timed)} rows, {hours:.3f} h (the record: 27.032 h)")
+    ok &= len(timed) == 27 and round(hours, 3) == 27.032
+
+    refusals = [json.loads(line) for line in Path("data/qaoa/refusals.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    phase = Counter(r["job"].split("-")[0] for r in refusals)
+    block6 = Counter(re.sub(r"-[^-]*$", "", r["job"]) for r in refusals if r["job"].startswith("held-6"))
+    attempts = [block6[k] for k in ("held-6", "held-6-resume-1", "held-6-resume-2", "held-6-resume-3")]
+    print(f"Result 1 PC-guard refusals: {len(refusals)} ({phase['dev']} development, {phase['held']} held-out); block 6 by attempt {attempts}, total {sum(block6.values())}")
+    ok &= (len(refusals), phase["dev"], phase["held"]) == (3221, 656, 2565) and attempts == [720, 720, 659, 53] and sum(block6.values()) == 2152
+
+    explore = [json.loads(line) for line in Path("data/qaoa/exploratory-observations.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    greedy = Counter()
+    for row in explore:
+        p = next(p for p in row["passes"] if p["pass"] == "x-greedy-reduce")
+        greedy["unverified" if not p["verified"] else "win" if p["cx"] < row["input_cx"] else "tie" if p["cx"] == row["input_cx"] else "worse"] += 1
+    best = [min([p["cx"] for p in row["passes"] if p["verified"]] + [row["input_cx"]]) / row["input_cx"] for row in explore]
+    best_ratio = round(math.exp(sum(math.log(b) for b in best) / len(best)), 4)
+    print(f"Result 1 exploratory passes: x-greedy-reduce {greedy['win']} wins, {greedy['tie']} ties, {greedy['worse']} worse, {greedy['unverified']} unverified; best of the three per circuit {best_ratio} of the input")
+    ok &= [greedy[k] for k in ("win", "tie", "worse", "unverified")] == [5, 20, 4, 3] and best_ratio == 0.9758
+
+    # Result 5: the survey's counts from its per-paper table.
+    with open("data/survey/papers.csv", encoding="utf-8", newline="") as f:
+        papers = list(csv.DictReader(f))
+    main = [r for r in papers if r["stratum"] == "main"]
+    apart = [r for r in papers if r["stratum"] != "main"]
+    no_check = sum(r["label"] in ("per-step only", "by construction", "not stated") for r in main)
+    exact = sum(r["label"] == "all (exact)" for r in main)
+    every = sum(r["label"] in ("all (exact)", "all (approximate)", "verified compiler") for r in apart)
+    print(f"Result 5: {len(main)} papers in Table 2, {no_check} state no final-output check, {exact} an exact check of every output; separate group {every} of {len(apart)} check or prove every output")
+    ok &= (len(main), no_check, exact, len(apart), every) == (40, 27, 4, 9, 7)
+
+    ok &= check_pyzx()
+    ok &= check_quasar()
+
     sums = [line.split("  ", 1) for line in Path("SHA256SUMS").read_text(encoding="utf-8").splitlines()]
-    wrong = [n for h, n in sums if hashlib.sha256(Path(n).read_bytes()).hexdigest() != h]
+    wrong = [n for h, n in sums if not Path(n).is_file() or hashlib.sha256(Path(n).read_bytes()).hexdigest() != h]
     print(f"SHA256SUMS: {len(sums) - len(wrong)} of {len(sums)} match")
     ok &= not wrong
+    listed = {n for _h, n in sums}
+    present = {p.as_posix() for p in Path(".").rglob("*") if p.is_file() and p.as_posix() != "SHA256SUMS"
+               and ".git" not in p.parts and "__pycache__" not in p.parts}
+    unlisted = sorted(present - listed)
+    print(f"files not listed in SHA256SUMS: {len(unlisted)}{' ' + str(unlisted[:5]) if unlisted else ''}")
+    ok &= not unlisted
     print("ALL CHECKS PASS" if ok else "SOME CHECKS FAILED")
     sys.exit(0 if ok else 1)
 

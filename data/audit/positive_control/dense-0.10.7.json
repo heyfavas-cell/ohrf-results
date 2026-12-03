@@ -1,0 +1,54 @@
+{
+ "pyzx": "0.10.7",
+ "checked": [
+  {
+   "index": 21,
+   "config": "pyzx-basic-optimization",
+   "distance": 5.968967658333697e-09,
+   "limit": 1.8600000000000002e-07,
+   "equivalent_to_rounding": true
+  },
+  {
+   "index": 61,
+   "config": "pyzx-basic-optimization",
+   "distance": 1.2181199458998346e-09,
+   "limit": 1.7500000000000002e-07,
+   "equivalent_to_rounding": true
+  },
+  {
+   "index": 101,
+   "config": "pyzx-basic-optimization",
+   "distance": 6.527697495008438e-09,
+   "limit": 1.8600000000000002e-07,
+   "equivalent_to_rounding": true
+  },
+  {
+   "index": 141,
+   "config": "pyzx-basic-optimization",
+   "distance": 1.534906685904523e-09,
+   "limit": 1.7500000000000002e-07,
+   "equivalent_to_rounding": true
+  },
+  {
+   "index": 181,
+   "config": "pyzx-basic-optimization",
+   "distance": 6.672848379408684e-09,
+   "limit": 1.8600000000000002e-07,
+   "equivalent_to_rounding": true
+  },
+  {
+   "index": 221,
+   "config": "pyzx-basic-optimization",
+   "distance": 1.508997452359884e-09,
+   "limit": 1.7500000000000002e-07,
+   "equivalent_to_rounding": true
+  },
+  {
+   "index": 261,
+   "config": "pyzx-basic-optimization",
+   "distance": 5.2236215929397325e-09,
+   "limit": 1.8600000000000002e-07,
+   "equivalent_to_rounding": true
+  }
+ ]
+}

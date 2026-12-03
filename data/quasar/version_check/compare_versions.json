@@ -1,0 +1,115 @@
+{
+ "pair_rows": 201,
+ "pair_files_unique": 377,
+ "pair_file_status": {
+  "identical": 377
+ },
+ "pair_status": {
+  "identical": 201
+ },
+ "changed_or_missing_pairs": [],
+ "tree": {
+  "files_old": 2690,
+  "files_new": 2692,
+  "only_in_old": 5,
+  "only_in_new": 7,
+  "changed": 8
+ },
+ "by_area": {
+  "(top level)": {
+   "changed": 3,
+   "only_old": 3,
+   "only_new": 2
+  },
+  "dag-eg": {
+   "changed": 0,
+   "only_old": 1,
+   "only_new": 0
+  },
+  "results_provided": {
+   "changed": 1,
+   "only_old": 0,
+   "only_new": 0
+  },
+  "scripts": {
+   "changed": 1,
+   "only_old": 1,
+   "only_new": 5
+  },
+  "seq-eg": {
+   "changed": 3,
+   "only_old": 0,
+   "only_new": 0
+  }
+ },
+ "changed_files_outside_runs": [
+  "Dockerfile",
+  "README.md",
+  "draw_all.sh",
+  "results_provided/list_full.txt",
+  "scripts/draw_depth.py",
+  "seq-eg/batch_run_timed.py",
+  "seq-eg/entry.py",
+  "seq-eg/optimize.py"
+ ],
+ "only_old_outside_runs": [
+  ".dockerignore",
+  ".gitattributes",
+  ".gitignore",
+  "dag-eg/.gitignore",
+  "scripts/run_fig15.sh"
+ ],
+ "only_new_outside_runs": [
+  "case_step_config.csv",
+  "scripts/build_case_step_config.py",
+  "scripts/build_step_config.py",
+  "scripts/run_dag_eg.py",
+  "scripts/run_gap_fix.py",
+  "scripts/run_main.sh",
+  "view.csv"
+ ],
+ "run_files": {
+  "changed": 0,
+  "only_old": 0,
+  "only_new": 0,
+  "cases_with_changed_run_files": []
+ },
+ "rule_files": {
+  "seq-eg/rules.py": {
+   "identical": true,
+   "lines_old": 199,
+   "lines_new": 199,
+   "lines_only_old": 0,
+   "lines_only_new": 0,
+   "examples_only_old": [],
+   "examples_only_new": []
+  },
+  "seq-eg/rules.txt": {
+   "identical": true,
+   "lines_old": 65,
+   "lines_new": 65,
+   "lines_only_old": 0,
+   "lines_only_new": 0,
+   "examples_only_old": [],
+   "examples_only_new": []
+  },
+  "seq-eg/rules_full.txt": {
+   "identical": true,
+   "lines_old": 9045,
+   "lines_new": 9045,
+   "lines_only_old": 0,
+   "lines_only_new": 0,
+   "examples_only_old": [],
+   "examples_only_new": []
+  },
+  "seq-eg/rules_pairwise.txt": {
+   "identical": true,
+   "lines_old": 3067,
+   "lines_new": 3067,
+   "lines_only_old": 0,
+   "lines_only_new": 0,
+   "examples_only_old": [],
+   "examples_only_new": []
+  }
+ }
+}

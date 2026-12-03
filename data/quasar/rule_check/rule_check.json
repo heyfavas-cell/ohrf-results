@@ -1,0 +1,50 @@
+{
+ "rules.txt": {
+  "counts": {
+   "exact": 33,
+   "unparsed": 1,
+   "global_phase_only": 5
+  },
+  "samples": {
+   "unparsed": [
+    "rz 0 q ==> empty"
+   ],
+   "global_phase_only": [
+    "sx qc ; rz (pi) qc; sx qc; ==> rz (pi) qc;",
+    "sx qc ; rz (pi/2) qc; sx qc; ==> rz (pi/2) qc; sx qc; rz (pi/2) qc;",
+    "sx qc ; rz (3*pi/2) qc; sx qc; ==> rz (-pi/2) qc; sx qc; rz (3*pi/2) qc;"
+   ]
+  }
+ },
+ "rules_pairwise.txt": {
+  "counts": {
+   "exact": 2408,
+   "unparsed": 110,
+   "global_phase_only": 520
+  },
+  "samples": {
+   "unparsed": [
+    "rz 0 q ==> empty",
+    "cx qc qt ; cx qc qt ; rz 0 q ==> empty ; when qc != q, qt != q",
+    "x q ; x q ; rz 0 qc ==> empty ; when q != qc"
+   ],
+   "global_phase_only": [
+    "sx qc ; rz (pi) qc; sx qc; ==> rz (pi) qc;",
+    "sx qc ; rz (pi/2) qc; sx qc; ==> rz (pi/2) qc; sx qc; rz (pi/2) qc;",
+    "sx qc ; rz (3*pi/2) qc; sx qc; ==> rz (-pi/2) qc; sx qc; rz (3*pi/2) qc;"
+   ]
+  }
+ },
+ "rules_full.txt": {
+  "counts": {
+   "exact": 9011,
+   "unparsed": 1
+  },
+  "samples": {
+   "unparsed": [
+    "rz 0 q ==> empty"
+   ]
+  }
+ },
+ "cpu_s": 2.203125
+}

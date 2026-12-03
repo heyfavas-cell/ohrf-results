@@ -1,0 +1,11 @@
+# Tool versions as the records state them. The records name Python 3.13 (Result 2's addendum) and 3.14.6 (Result 4).
+qiskit==2.5.2
+pytket==2.18.4
+pyzx==0.10.7  # Result 2's addendum also uses 0.10.8
+mqt.qcec==3.10.2  # the re-checks and Result 4 use 3.11.0 (with mqt-core 3.11.0)
+mqt.bench==2.3.0
+numpy==2.5.4  # the version Result 4's notes name
+# The records name no version for these:
+networkx
+psutil
+pytest>=8

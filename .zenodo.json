@@ -1,10 +1,11 @@
 {
   "title": "Open Horizon Research Foundry: results",
   "upload_type": "dataset",
-  "description": "Pre-registered, verified tests of quantum compilers, null results included. Result 1: a budgeted reordering of existing Qiskit, pytket and PyZX passes did not beat GUOQ on 145 fresh QAOA circuits (null). Result 2: an audit of Qiskit, pytket and PyZX found no new wrong output (fallback). Result 3: an automated bug-triage test failed under its own rule. Each record, plan and data set is in the archive; run python check_results.py to re-check every result.",
+  "description": "Pre-registered, verified tests of quantum compilers, null results included. Result 1: a budgeted reordering of existing Qiskit, pytket and PyZX passes did not beat GUOQ on 145 fresh QAOA circuits (null). Result 2: an audit of Qiskit, pytket and PyZX found no new wrong output (fallback); an addendum adds a positive control on a known PyZX bug (QCEC flagged 46 of 46 wrong outputs, the audit's rule counted 32). Result 3: an automated bug-triage test failed under its own rule. Result 4: a QCEC check of the Quasar authors' published output circuits proved 193 of 201 pairs equivalent and reported 8 not equivalent. Result 5: a survey of 40 circuit-optimizer papers, 27 of which state no check of any final output. Each record, plan and data set is in the archive; run python check_results.py to re-check every result.",
   "creators": [
     {
-      "name": "Favas.dev",
+      "name": "Thachaparamban, Muhammed Favas",
+      "orcid": "0009-0007-3673-9244",
       "affiliation": "Open Horizon Research Foundry"
     }
   ],
@@ -22,14 +23,27 @@
     "QCEC",
     "pre-registration",
     "reproducibility",
-    "null results"
+    "null results",
+    "Quasar",
+    "equality saturation"
   ],
   "related_identifiers": [
     {
       "identifier": "https://github.com/heyfavas-cell/ohrf-results",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.1145/3808254",
+      "relation": "reviews",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.19571754",
+      "relation": "references",
+      "scheme": "doi"
     }
   ],
-  "notes": "Code is licensed under Apache-2.0 (LICENSE); data and reports under CC-BY-4.0 (LICENSE-DATA)."
+  "notes": "Code is licensed under Apache-2.0 (LICENSE); data and reports under CC-BY-4.0 (LICENSE-DATA).",
+  "version": "3.0"
 }

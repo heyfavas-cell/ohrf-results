@@ -9,5 +9,7 @@ The tags live in the lab's private repository. Where a tag has a stamped text, i
 | `audit-prereg` | none (a lightweight tag) | `beb88972f4b568887bf69f7e763d5c8335371e46` | `P0b-audit-spike.md`, byte for byte from the tag | No |
 | `audit-addendum` | `d3d4cbf4b8dc2f33219d099aa9716b29320b7a3f` | `b7717e60dd217f3f84fe4de5ee73d676e50d3541` | The plan file is identical at this tag; the addendum declared the QCEC 3.11.0 re-check, as the audit record describes | No |
 | `p0d-prereg` | `2f451f2d380c45510dba278f50895277ad5e58f7` | `4091e70aa915eae2f4f60b30a0fa83a57299a410` | `P0d-model-triage.md`, byte for byte from the tag | Yes |
+| `quasar-audit-prereg` | none (a lightweight tag) | `27c028557d68b67d7c7a63d1380c870d42fc80b3` | `quasar-output-audit.md`, byte for byte from the tag | No |
+| `quasar-audit-results` | `c1223449e7ce0df7bf1f7fe2ab7654748f9104bf` (annotated) | `9551a9f26f379c22ecb8b1fa48de9c05d89b0e1c`, the merge that added the results | `quasar-output-audit-with-addendum-2.md`, the plan as merged: the tagged text plus Addendum 1 (a register-name fix, written before its rerun) and Addendum 2 (post hoc, written after the results) | No |
 
-The audit's tags carry no timestamp proof, so their dates rest on the private repository and on our word.
+The audit's tags and the two Quasar tags carry no timestamp proof, so their dates rest on the private repository and on our word. The Quasar plan was committed before any check ran, and `quasar-output-audit.md` is that commit's text. The addendum to result 2 (the PyZX positive control) was not pre-registered, so it has no tag. Result 4's `rule_check/` and `version_check/` were written after the results and come from the lab's main branch at commit `877c66a`, so they have no tag either.

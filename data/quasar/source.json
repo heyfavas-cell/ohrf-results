@@ -1,0 +1,20 @@
+{
+ "title": "Equality Saturation for Quantum Circuit Optimization (Artifact)",
+ "authors": "Yang, Raun, Tao, Gu",
+ "paper": "PACMPL 2026, doi 10.1145/3808254",
+ "zenodo_record": "19055645",
+ "licence": "CC-BY-4.0",
+ "file": "quasar-artifact.tar.gz",
+ "bytes": 14862697,
+ "md5": "a5c61fe30982b379cd33946b740c8be7",
+ "sha256": "8b32080ff90a55ce0de4f43e9a674ecd60e456520d34b9b8fe4224d82072425d",
+ "note": "The archive is not stored in this repository. The size and md5 are the audit's own record of the file it downloaded. The sha256 was computed later from that same file, whose size and md5 match.",
+ "paper_cited_version": {
+  "zenodo_record": "19571754",
+  "published": "2026-04-14",
+  "file": "quasar-artifact.tar.gz",
+  "bytes": 14887689,
+  "md5": "ff3a49973c97316bca0fb2d347ea5478",
+  "note": "The version the paper cites. All 201 audited pairs and the rule files are byte-identical to record 19055645 (data/quasar/version_check/)."
+ }
+}

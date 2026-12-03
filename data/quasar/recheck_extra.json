@@ -1,0 +1,60 @@
+{
+ "mod_mult_55__fidelity_step12": {
+  "n_qubits": 9,
+  "max_offdiag_of_Uin_dagger_Uout": 6.515000246425724e-16,
+  "distinct_relative_phases_over_pi": {
+   "-0.5": 256,
+   "0.0": 256
+  }
+ },
+ "rd53_131__total_step9": {
+  "n_qubits": 7,
+  "max_offdiag_of_Uin_dagger_Uout": 2.3694227025131523e-15,
+  "distinct_relative_phases_over_pi": {
+   "-0.5": 64,
+   "-0.0": 64
+  }
+ },
+ "sf_274__total_step9": {
+  "n_qubits": 6,
+  "max_offdiag_of_Uin_dagger_Uout": 5.0574781854867885e-15,
+  "distinct_relative_phases_over_pi": {
+   "0.0": 32,
+   "0.5": 32
+  }
+ },
+ "tof_10__total_step11": {
+  "basis_inputs": [
+   {
+    "basis_input": 0,
+    "max_abs_amplitude_diff": 4.531049901200376e-16,
+    "overlap_abs": 1.000000000000003,
+    "total_variation": 4.440892098500632e-16
+   },
+   {
+    "basis_input": 473545,
+    "max_abs_amplitude_diff": 4.440892098500626e-16,
+    "overlap_abs": 1.0000000000000038,
+    "total_variation": 4.440892098500629e-16
+   },
+   {
+    "basis_input": 37910,
+    "max_abs_amplitude_diff": 1.1102230246251565e-15,
+    "overlap_abs": 1.0000000000000027,
+    "total_variation": 1.110223024625157e-15
+   },
+   {
+    "basis_input": 2422,
+    "max_abs_amplitude_diff": 8.881784197001252e-16,
+    "overlap_abs": 1.0000000000000036,
+    "total_variation": 8.881784197001254e-16
+   },
+   {
+    "basis_input": 6576,
+    "max_abs_amplitude_diff": 6.661338147750939e-16,
+    "overlap_abs": 1.0000000000000038,
+    "total_variation": 6.661338147750942e-16
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "pairs": 201,
+ "per_pair_outcome": {
+  "proven_equivalent": 193,
+  "not_equivalent": 8
+ },
+ "cases": 176,
+ "per_case_worst_outcome": {
+  "proven_equivalent": 168,
+  "not_equivalent": 8
+ },
+ "disagreements": 9,
+ "stage_conflicts": 0,
+ "cpu_total_s": 2054.2
+}

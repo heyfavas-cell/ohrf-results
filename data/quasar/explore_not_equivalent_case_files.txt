@@ -1,0 +1,84 @@
+== mod_mult_55 selected fidelity_step12.qasm in gates 147
+   fidelity_step9.qasm    128 False 0.7654 
+   fidelity_step10.qasm   127 False 0.7654 
+   fidelity_step11.qasm   116 False 0.7654 
+   fidelity_step12.qasm   114 False 0.7654 <-- selected
+   full_rule_step10.qasm  119 True 0.0 
+   full_rule_step11.qasm  116 True 0.0 
+   full_rule_step12.qasm  116 True 0.0 
+   2q_step10.qasm         124 True 0.0 
+   step10.qasm            138 True 0.0 
+   step11.qasm            134 True 0.0 
+   step12.qasm            134 True 0.0 
+   total_step7.qasm       114 False 0.7654 
+   total_step8.qasm       126 True 0.0 
+   total_step9.qasm       137 True 0.0 
+   total_step10.qasm      114 False 0.7654 
+   total_step11.qasm      114 False 0.7654 
+== vqe_uccsd_n4 selected total_step8.qasm in gates 220
+   full_rule_step8.qasm   175 True 0.0 
+   full_rule_step9.qasm   171 True 0.0 
+   2q_step8.qasm          172 True 0.0 
+   step8.qasm             217 True 0.0 
+   step9.qasm             222 True 0.0 
+   step10.qasm            220 True 0.0 
+   total_step5.qasm       184 True 0.0 
+   total_step8.qasm       171 False 1.2222 <-- selected
+   with_header.qasm       220 True 0.0 
+== vqe_nativegates_ibm_tket_8 selected total_step5.qasm in gates 535
+   total_step5.qasm       125 False 0.7071 <-- selected
+== vqe_4 selected total_step11.qasm in gates 509
+   step7.qasm             485 True 0.0 
+   step10.qasm            482 True 0.0 
+   total_step5.qasm       301 True 0.0 
+   total_step6.qasm       298 True 0.0 
+   total_step7.qasm       286 True 0.0 
+   total_step8.qasm       285 True 0.0 
+   total_step9.qasm       275 True 0.0 
+   total_step10.qasm      271 True 0.0 
+   total_step11.qasm      268 False 0.8314 <-- selected
+   total_step12.qasm      268 False 0.8314 
+   with_header.qasm       485 True 0.0 
+== tof_10 selected total_step11.qasm in gates 518
+   full_rule_step8.qasm   471 True 0.0 
+   2q_step8.qasm          471 True 0.0 
+   step10.qasm            290 False 0.2518 
+   step12.qasm            453 True 0.0 
+   total_step5.qasm       485 True 0.0 
+   total_step7.qasm       290 False 0.2518 
+   total_step8.qasm       470 True 0.0 
+   total_step9.qasm       281 False 0.2518 
+   total_step10.qasm      280 False 0.2518 
+   total_step11.qasm      277 False 0.2518 <-- selected
+   total_step12.qasm      277 False 0.2518 
+   with_header.qasm       290 False 0.2518 
+== rd53_131 selected total_step9.qasm in gates 649
+   full_rule_step8.qasm   441 False 0.7654 
+   2q_step8.qasm          382 True 0.0 
+   step6.qasm             437 True 0.0 
+   step8.qasm             483 True 0.0 
+   step9.qasm             478 True 0.0 
+   step10.qasm            445 False 0.7654 
+   step11.qasm            433 False 0.7654 
+   step12.qasm            551 True 0.0 
+   step12_best.qasm       548 True 0.0 
+   total_step5.qasm       430 True 0.0 
+   total_step7.qasm       366 False 0.7654 
+   total_step8.qasm       376 True 0.0 
+   total_step9.qasm       361 False 0.7654 <-- selected
+== sf_274 selected total_step9.qasm in gates 927
+   full_rule_step5.qasm   630 True 0.0 
+   2q_step8.qasm          632 False 0.7654 
+   step5.qasm             856 True 0.0 
+   step6.qasm             832 True 0.0 
+   step7.qasm             802 True 0.0 
+   step8.qasm             796 True 0.0 
+   step9.qasm             786 True 0.0 
+   step10.qasm            778 True 0.0 
+   step11.qasm            716 True 0.0 
+   step12.qasm            701 True 0.0 
+   total_step5.qasm       674 True 0.0 
+   total_step8.qasm       632 False 0.7654 
+   total_step9.qasm       606 False 0.7654 <-- selected
+
+[exited with code 0]
