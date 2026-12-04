@@ -12,7 +12,7 @@ doi: "10.5281/zenodo.23906909"
 license:
   - Apache-2.0
   - CC-BY-4.0
-abstract: "Pre-registered, verified tests of quantum compilers, null results included: a null against GUOQ on fresh QAOA circuits, an audit of Qiskit, pytket and PyZX with no new wrong output (with a positive control), an automated bug-triage test that failed under its own rule, a QCEC check of the Quasar authors' published output circuits, where 8 of 201 pairs were reported not equivalent, and a survey of 40 circuit-optimizer papers, 27 of which state no check of any final output."
+abstract: "Pre-registered, verified tests of quantum compilers, null results included: a null against GUOQ on fresh QAOA circuits, an audit of Qiskit, pytket and PyZX with no new wrong output (with a positive control), an automated bug-triage test that failed under its own rule, a QCEC check of the Quasar authors' published output circuits, where 8 of 201 pairs were reported not equivalent, a survey of 40 circuit-optimizer papers, 27 of which state no check of any final output, and a pass for the pass-order search against GUOQ on 24 fresh QAOA circuits of 5 to 7 qubits (CNOT ratio 0.944, interval 0.911 to 0.978)."
 keywords:
   - quantum compilers
   - equivalence checking

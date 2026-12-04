@@ -1,7 +1,7 @@
 {
   "title": "Open Horizon Research Foundry: results",
   "upload_type": "dataset",
-  "description": "Pre-registered, verified tests of quantum compilers, null results included. Result 1: a budgeted reordering of existing Qiskit, pytket and PyZX passes did not beat GUOQ on 145 fresh QAOA circuits (null). Result 2: an audit of Qiskit, pytket and PyZX found no new wrong output (fallback); an addendum adds a positive control on a known PyZX bug (QCEC flagged 46 of 46 wrong outputs, the audit's rule counted 32). Result 3: an automated bug-triage test failed under its own rule. Result 4: a QCEC check of the Quasar authors' published output circuits proved 193 of 201 pairs equivalent and reported 8 not equivalent. Result 5: a survey of 40 circuit-optimizer papers, 27 of which state no check of any final output. Each record, plan and data set is in the archive; run python check_results.py to re-check every result.",
+  "description": "Pre-registered, verified tests of quantum compilers, null results included. Result 1: a budgeted reordering of existing Qiskit, pytket and PyZX passes did not beat GUOQ on 145 fresh QAOA circuits (null). Result 2: an audit of Qiskit, pytket and PyZX found no new wrong output (fallback); an addendum adds a positive control on a known PyZX bug (QCEC flagged 46 of 46 wrong outputs, the audit's rule counted 32). Result 3: an automated bug-triage test failed under its own rule. Result 4: a QCEC check of the Quasar authors' published output circuits proved 193 of 201 pairs equivalent and reported 8 not equivalent. Result 5: a survey of 40 circuit-optimizer papers, 27 of which state no check of any final output. Result 6: on 24 fresh QAOA MaxCut circuits of 5 to 7 qubits, the pass-order search kept 0.944 times GUOQ's CNOT count at a 300 s cap (interval 0.911 to 0.978), every output checked; a phase-polynomial optimizer was worse than both. Each record, plan and data set is in the archive; run python check_results.py to re-check every result.",
   "creators": [
     {
       "name": "Thachaparamban, Muhammed Favas",
@@ -45,5 +45,5 @@
     }
   ],
   "notes": "Code is licensed under Apache-2.0 (LICENSE); data and reports under CC-BY-4.0 (LICENSE-DATA).",
-  "version": "3.0"
+  "version": "3.1"
 }

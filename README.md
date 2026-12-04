@@ -9,6 +9,7 @@ Pre-registered, verified tests of quantum compilers. Each rule is fixed before t
 | 3 | Automated bug-triage test on the audit's findings | **Fail** under its own rule: the reports were not graded as registered | [record](reports/2026-11-02-model-triage.md) |
 | 4 | Check of the Quasar authors' published output circuits with QCEC | **8 of 201 pairs reported not equivalent**; 193 proven equivalent; the authors traced 7 to an angle-printing bug and 1 to a mislabelled input | [record](reports/2026-11-04-quasar-output-audit.md) |
 | 5 | Survey of 40 optimizer papers (2024 to 2026): do they state a check of their final outputs? | **27 of 40 state no check of any final output; 4 of 40 state an exact check of every output.** Counted from paper text only; it does not say any output is wrong | [table](data/survey/papers.csv) |
+| 6 | Pass-order search against GUOQ on 24 fresh QAOA circuits of 5 to 7 qubits (P0g) | **Pass**: the search kept 0.944 times GUOQ's CNOT count at a 300 s cap (95% interval 0.911 to 0.978), every output checked; a phase-polynomial optimizer was worse than both. The gain is carried by size 5 | [record](reports/2026-12-04-p0g-small-qaoa-confirm.md) |
 
 Check every result yourself with `python check_results.py` (Python 3 only). Cite: https://doi.org/10.5281/zenodo.23906909
 
@@ -154,6 +155,29 @@ Their public code is a separate matter:
 - It is not a census. At least three 2024 to 2026 optimizer papers we know of are missing because the search did not find them: Quarl, BQSKit's resynthesis work and Qiskit's AI transpiler. Adding all three would put the no-check share between 27 of 43 (63%) and 30 of 43 (70%).
 - One exact check compares tensors, not circuits. VarTODD [9] checks each candidate's signature tensor; we count it as exact. Read strictly as a check of the circuits themselves, the exact count would be 3 of 40.
 
+## Result 6: on small QAOA circuits, the pass-order search kept fewer CNOTs than GUOQ
+
+**Pass.** On 24 fresh QAOA MaxCut circuits of 5 to 7 qubits, the pass-order search from Result 1 (frozen, unchanged) kept 0.944 times the CNOT count of full GUOQ [1] at a 300 s cap, 95% interval 0.911 to 0.978. The rule, fixed in advance, passes when the upper bound is below 1.00. Every output of all three arms was checked with QCEC 3.12.0 [2] and passed.
+
+Result 1 was a null on 6 to 22 qubits, but after its rule was applied it showed a pattern at size 6. P0g tests that pattern on new circuits, under a new pre-registration (tag `p0g-prereg`, stamped with OpenTimestamps; the seed comes from the first Bitcoin block that attests the stamp, block 978647). A third arm, the phase-polynomial optimizer PhasePoly [16], tests whether a specialist beats both.
+
+| Comparison | CNOT ratio | 95% interval |
+|---|---|---|
+| Search over GUOQ (decides the result) | 0.944 | 0.911 to 0.978 |
+| PhasePoly over the search | 1.087 | 1.036 to 1.142 |
+| PhasePoly over GUOQ | 1.026 | 1.003 to 1.054 |
+| Search over GUOQ, size 5 (decides nothing) | 0.884 | 0.831 to 0.939 |
+| Search over GUOQ, size 6 (decides nothing) | 0.962 | 0.918 to 1.004 |
+| Search over GUOQ, size 7 (decides nothing) | 0.991 | 0.955 to 1.034 |
+
+Intervals: 10,000 bootstrap resamples, seed 20261028, pairs taken in circuit-name order (as `check_results.py` does).
+
+- **The gain is carried by size 5.** At size 6, where Result 1 found the pattern, the fresh circuits give 0.962, and the interval includes 1.00; at size 7 it is about even. Result 1 found about even at size 8, and no win from size 14 up.
+- **The cap was equal; the compute was not.** The search stops on its own rule after about 61 core-seconds per circuit, PhasePoly after about 59, while GUOQ uses the full 300.
+- **GUOQ was run once per circuit, and it is not repeatable at 300 s.** A second GUOQ run after the result, which decides nothing, moved by a median of 1 CNOT per circuit; the search over that run is 0.936 (0.905 to 0.968), and over the better of GUOQ's two runs on each circuit 0.953 (0.925 to 0.982).
+- **PhasePoly was worse than both,** so the kill line (a specialist that beats both ends this line of work) was not met.
+- The search was tuned on Result 1's development circuits, which include size 6. Sizes 5 and 7 were never used in tuning.
+
 ## Methods at a glance
 
 Each record gives the full method. This table collects the settings a reader needs to re-run a result.
@@ -166,6 +190,7 @@ Each record gives the full method. This table collects the settings a reader nee
 | 3 | `claude-opus-5-5` (effort high, official CLI) and `gemini-4-argon` (thinking level high, API) | Not a checker study: blind grading of draft reports | Not applicable | Case draw `random.Random(int("d6d2b83", 16))` | 3.81 USD booked of an 8 USD cap |
 | 4 | Quasar's published outputs [3, 4] | QCEC 3.11.0 (mqt-core 3.11.0): alternating checker with a ZX fallback and a stabilizer-state simulation stage, up to global phase, identity layout, hard timeouts of 90 to 150 s per stage | QCEC defaults. Second method: dense unitary up to 11 qubits at 1e-9, three random states up to 20 qubits, QCEC's ZX and construction checkers beyond | Not applicable | 2,147 of 7,200 CPU seconds |
 | 5 | The text of 40 optimizer papers, 2024 to 2026 (`data/survey/papers.csv`) | Not a checker study: labels from the paper text, each with its locator; blind second reading of 6 papers by a separate instance of the same model family | Not applicable | Not applicable | Reading only |
+| 6 | The frozen search of Result 1 (Qiskit 2.5.2, pytket 2.18.4, PyZX 0.10.7); GUOQ [1] as `wisq` at `97c12a5`, objective TWO_Q; PhasePoly [16] at `03c278f`, search bounds 1000 and 1000 | QCEC 3.12.0 (mqt-core 3.12.0), the QSymb re-test's grader (`code/qsymb_retest/grader.py`): exact mode for the search and PhasePoly, approximate mode at 1e-8 for GUOQ, with a dense distance beside each | 1e-8 for GUOQ; exact for the others | Circuit seed 706386249, from Bitcoin block 978647; search seed 1 | 2.8 core-hours, 1 CPU and 4 GB per arm, no network; the GUOQ repeat 2.0 more |
 
 **Hardware:** every result ran on one laptop, an ASUS ROG Strix G16 (Intel Core Ultra 9 275HX, 24 cores; 32 GB RAM, 31 GB usable; Windows 11 Home). **Data availability:** the figures `check_results.py` recomputes come from the files in `data/`; "What you cannot check here" names what rests on files that are not here. **Code availability:** `code/` holds the code that ran Results 1, 2 and 4, with its tests. Code is under `LICENSE`, data under `LICENSE-DATA`.
 
@@ -181,21 +206,24 @@ It needs Python 3 and nothing else: no install, no network. It takes about 2 sec
 
 It recomputes every figure in Result 1's table from `data/qaoa/results.csv` and applies its rule, sums the 27 timed runs in `data/qaoa/runs.csv` (27.032 h), recounts the 3,221 refusals by phase and block 6 by attempt, and recounts the exploratory passes (5 wins, 20 ties, 4 worse, 3 unverified; 0.9758). It applies the audit's rule to `data/audit/ledger.jsonl`, recomputing each row's tolerance flag from its distance, gate count and the frozen tolerance, checks the 40 audit base circuits against `bases.json`, and recomputes the addendum to Result 2 from its rows: the positive control's 46 and 32. For Result 5 it recounts Table 2 and the separate group from `data/survey/papers.csv` (40, 27 and 4; 9 and 7). For Result 4 it re-applies the plan's outcome classes to every row (193, 8, 0, and 9 disagreements) and recomputes the re-check of the 8, the rule check (the counts above) and the version check (201 identical pairs). It also checks the circuits, the frozen configuration and every file's hash, and fails if a file is missing from `SHA256SUMS`. It reads the checkers' recorded answers. It does not re-run QCEC, Qiskit or PyZX. To re-run a checker yourself, the "Reproduce" section of `code/quasar_output_audit/FOR_AUTHORS.md` re-checks two of Result 4's pairs (sf_274 and vqe_4) with QCEC 3.11.0 and the second method, in a fresh virtual environment, from the Quasar authors' public archive.
 
+For Result 6 it checks the 24 circuits against the seed and their hashes, recounts every graded output, re-applies the rule to all three ratios and the three sizes, and recomputes the GUOQ repeat.
+
 | Folder | What it holds |
 |---|---|
 | `preregistrations/` | Each plan exactly as tagged before its run, and Result 1's search frozen before any held-out circuit ran. Result 4's plan is there twice: as tagged, and as merged with its post-hoc Addendum 2. See `TAGS.md` |
-| `reports/` | The records, and the timestamp proofs in `qaoa-explore-anchors/` and `p0d-anchors/` |
+| `reports/` | The records, and the timestamp proofs in `qaoa-explore-anchors/`, `p0d-anchors/` and `p0g-anchors/` |
 | `data/qaoa/` | Result 1: one row per circuit (`results.csv`), every observation, the run ledger, the PC-guard refusals (`refusals.jsonl`), the exploratory pass rows, the 145 input circuits and GUOQ's output circuits |
 | `data/audit/` | Result 2: one row per witnessed difference, with the flags the rule reads (`ledger.jsonl`). `positive_control/` holds the addendum's rows |
 | `data/quasar/` | Result 4: one row per pair (`results.csv`), the raw stage records, the positive control, the re-check of the 8, and the Quasar archive's size and hashes (`source.json`) |
 | `data/survey/` | Result 5: one row per paper (`papers.csv`), 40 in Table 2 and 9 in the separate group, each with its label, the locator it rests on, its label history and the date read |
-| `code/` | The code that ran Results 1, 2 and 4, with its tests. `quasar_output_audit/` holds Result 4's scripts, its notes, and the table of the 8 pairs (`FOR_AUTHORS.md`) |
+| `data/p0g/` | Result 6: the selection (`selection.json`), the 24 input circuits and the rebased inputs GUOQ read, one record per circuit and arm (`records.jsonl`), the scored report (`report.json`), the controls run before any arm, every arm's graded output (`outputs/`), and the GUOQ repeat (`g-repeat/`) |
+| `code/` | The code that ran Results 1, 2, 4 and 6, with its tests. Result 6's harness is `qopt_qaoa/p0g.py`, its grader `qsymb_retest/`, and its container files `qopt_qaoa/container/`. `quasar_output_audit/` holds Result 4's scripts, its notes, and the table of the 8 pairs (`FOR_AUTHORS.md`) |
 
 ## How to cite
 
-All versions: https://doi.org/10.5281/zenodo.23906909. Release v1.0 (Result 1): https://doi.org/10.5281/zenodo.23906910. Release v2.0 (Results 2 and 3): https://doi.org/10.5281/zenodo.23909578. Release v3.0 (the addendum to Result 2, and Result 4) gets its own DOI from Zenodo under the all-versions DOI. GitHub's "Cite this repository" button gives the same from `CITATION.cff`.
+All versions: https://doi.org/10.5281/zenodo.23906909. Release v1.0 (Result 1): https://doi.org/10.5281/zenodo.23906910. Release v2.0 (Results 2 and 3): https://doi.org/10.5281/zenodo.23909578. Release v3.0 (the addendum to Result 2, and Results 4 and 5): https://doi.org/10.5281/zenodo.24791045. Release v3.1 (Result 6) gets its own DOI from Zenodo under the all-versions DOI. GitHub's "Cite this repository" button gives the same from `CITATION.cff`.
 
-Suggested form: Open Horizon Research Foundry (2026). *ohrf-results: pre-registered, verified tests of quantum compilers*, version 3.0, released 2026-12-03. Zenodo. https://doi.org/10.5281/zenodo.23906909
+Suggested form: Open Horizon Research Foundry (2026). *ohrf-results: pre-registered, verified tests of quantum compilers*, version 3.1, released 2026-12-04. Zenodo. https://doi.org/10.5281/zenodo.23906909
 
 ## References
 
@@ -204,7 +232,7 @@ Suggested form: Open Horizon Research Foundry (2026). *ohrf-results: pre-registe
 3. Yang, Raun, Tao, Gu. Equality Saturation for Quantum Circuit Optimization. *Proceedings of the ACM on Programming Languages (PACMPL)*, 2026. https://doi.org/10.1145/3808254
 4. The Quasar authors. Quasar artifact, Zenodo record 19055645. https://doi.org/10.5281/zenodo.19055645
 5. The Quasar authors. Quasar artifact, the version cited in [3], Zenodo record 19571754. https://doi.org/10.5281/zenodo.19571754
-6. This release: the pre-registration tags (`preregistrations/TAGS.md`) and the OpenTimestamps proofs of Results 1 and 3 (`reports/qaoa-explore-anchors/`, `reports/p0d-anchors/`).
+6. This release: the pre-registration tags (`preregistrations/TAGS.md`) and the OpenTimestamps proofs of Results 1, 3 and 6 (`reports/qaoa-explore-anchors/`, `reports/p0d-anchors/`, `reports/p0g-anchors/`).
 7. Hofstetter et al. BOPS. arXiv:2609.25947, 2026. https://arxiv.org/abs/2609.25947
 8. Bartkiewicz et al. Context-Verified, Error-Budget-Aware Decomposition Selection for Toffoli Networks (QCPT). arXiv:2606.31791, 2026. https://arxiv.org/abs/2606.31791
 9. Fisher et al. LLM-Guided Evolutionary Search for Algebraic T-Count Optimization (VarTODD). arXiv:2603.29894, 2026. https://arxiv.org/abs/2603.29894
@@ -213,7 +241,7 @@ Suggested form: Open Horizon Research Foundry (2026). *ohrf-results: pre-registe
 12. Qiang, Gu. QSymb. *PACMPL* 10 (OOPSLA2), 2026. https://doi.org/10.1145/3839450
 13. Albarghouthi. Fast Quantum-Circuit Superoptimization (tzap). IACR ePrint 2026/2115. https://eprint.iacr.org/2026/2115
 14. Liu et al. POPQC. arXiv:2506.13720; SPAA 2025. https://arxiv.org/abs/2506.13720
-15. Laabs. AlchemQ: Proof-Carrying Quantum Circuit Optimization with Per-Result Equivalence Certificates. arXiv:2609.19160, 2026. https://arxiv.org/abs/2609.19160
+N. PhasePoly, source code, github.com/ruadapt/PhasePoly, commit `03c278fe522bd509e4a3c9ba814c0e09239a4279` (2026-08-09).
 
 
 ## What you cannot check here
@@ -227,6 +255,7 @@ Suggested form: Open Horizon Research Foundry (2026). *ohrf-results: pre-registe
 - **The addendum's circuits are not here.** The generated cases and PyZX's outputs stay with the lab. The data holds case names, answers and numbers.
 - **Result 4's circuits and rule files are not here.** They are in the Zenodo archive named above, and its hash is in `data/quasar/source.json`. The version check also needs record 19571754. The checker reads the recorded counts of the rule check and the version check. It cannot re-compute them, or the archive's hash, without the archives. Without them, Result 4 cannot be re-run.
 - **Result 4's second method is not independent for 11 pairs** of 21 or more qubits, which includes csum_mux_9, one of the 8. The check is numerical: a single rotation of 1e-9 would not be seen. It holds for QCEC 3.11.0 and the configuration in the plan.
+- **Result 6's arms ran once per circuit** (GUOQ twice, the second run after the result). Its container images are named by local image id, not by a registry digest; the files they were built from are in `code/qopt_qaoa/container/` and `code/qopt_p0/guoq/`.
 - **Deviations happened in every study.** Each record lists them.
 - **Nobody outside the lab has reviewed this yet.** Corrections are welcome through an issue; see Errata.
 - **Result 5's labels rest on our reading of each paper,** at the version and on the date in the table. A paper revised after that date may say something else. The table gives the section or position for each label, so you can re-read it.
@@ -247,6 +276,12 @@ The records and the pre-registrations are unchanged. Paths in the records that s
 - `data/qaoa/refusals.jsonl` (the record's 3,221 PC-guard refusals) and `data/qaoa/exploratory-observations.jsonl` (the 32 exploratory pass rows) are new in v3.0. The exploratory rows drop the same local file-path field as the other observations.
 - `code/spikes/__init__.py` is new in v3.0. It maps the code's `spikes.<module>` imports to `code/`, so the code imports as written. `code/requirements.txt` is new too, and lists the tool versions the records name.
 - Paths `docs/plans/<plan>.md` in the code and its tests are `preregistrations/<plan>.md` here. The code is left byte-identical to its tag.
+
+For Result 6:
+
+- The record is the lab's report with its plan path given as `preregistrations/` and its records section pointing at `data/p0g/`. The plan is byte for byte from its tag.
+- `code/qopt_qaoa/p0g.py`, its tests and `code/qsymb_retest/` are byte for byte from the tag or the lab's main branch. They name the lab's layout (`docs/plans/`, `spikes/`); here those are `preregistrations/` and `code/`, as for the other code.
+- The graded output files in `data/p0g/outputs/` are copied from the run folder; for the search, the first proposal that passed, which was the first proposal every time.
 
 For Result 4:
 

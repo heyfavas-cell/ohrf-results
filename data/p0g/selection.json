@@ -1,0 +1,1325 @@
+{
+ "block_hash": "00000000000000000001e96f70d932bdc9b850acc9a6dd666570e1a12a1a9949",
+ "circuits": {
+  "p0g-5-erdos_renyi-p1-r0": {
+   "case_seed": 1350430740,
+   "depth": 1,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "input_cx": 14,
+   "kind": "erdos_renyi",
+   "rebased_sha": "335c2e77eee3bfafbd9ce07d82849a4aaeef522a0253b3c1623e5fe4dc5e032d",
+   "replicate": 0,
+   "sha": "0a705d80fd3c45519ab1cfc7af645c129c64181c0dec59a2430cad86c79dfb08",
+   "size": 5,
+   "sub_seed": 0
+  },
+  "p0g-5-erdos_renyi-p1-r1": {
+   "case_seed": 106181853,
+   "depth": 1,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "input_cx": 16,
+   "kind": "erdos_renyi",
+   "rebased_sha": "02163db2da751be1524014b4adc775772ad06699e99fc72f9db3bc10100be090",
+   "replicate": 1,
+   "sha": "0d74263f69a9cf96fb2f1013346041f9d177dd2654fc1cddae298ae21aa0b4d7",
+   "size": 5,
+   "sub_seed": 0
+  },
+  "p0g-5-erdos_renyi-p2-r0": {
+   "case_seed": 155071159,
+   "depth": 2,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "input_cx": 36,
+   "kind": "erdos_renyi",
+   "rebased_sha": "a5dbe95d86f85c45d3036322338fee078119df14fe02797e6ef01116d0df9fe2",
+   "replicate": 0,
+   "sha": "a7982adf1d092c6ccb85f1423b69cef5aab5ddfc83c737d8c7691fe1453d098c",
+   "size": 5,
+   "sub_seed": 0
+  },
+  "p0g-5-erdos_renyi-p2-r1": {
+   "case_seed": 405931871,
+   "depth": 2,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "input_cx": 28,
+   "kind": "erdos_renyi",
+   "rebased_sha": "432dc95862bb8e9dd39ec030aaa5579b2786f6d38a11025b95638d8456b2ca9d",
+   "replicate": 1,
+   "sha": "1051cac517c25763fd235bb9556c8eeb3753f2cd04b28c9e6c7c68aa3ef51a4f",
+   "size": 5,
+   "sub_seed": 0
+  },
+  "p0g-5-erdos_renyi-p3-r0": {
+   "case_seed": 180656468,
+   "depth": 3,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "input_cx": 54,
+   "kind": "erdos_renyi",
+   "rebased_sha": "4c56c606ed40161aeedc0a269cc4b9716e8c5598313d58261dc566439e4666f1",
+   "replicate": 0,
+   "sha": "bb22075a04bbdbd609590db7196a891409cb07504f5641a2f9b9b99344d27dea",
+   "size": 5,
+   "sub_seed": 1
+  },
+  "p0g-5-erdos_renyi-p3-r1": {
+   "case_seed": 1973208257,
+   "depth": 3,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "input_cx": 60,
+   "kind": "erdos_renyi",
+   "rebased_sha": "6c796df40027173e2993e0ee2990103149631f3293d2d27a16c93d349f4e8bc3",
+   "replicate": 1,
+   "sha": "bd82e85d47c9c63d252231ec9a78b513eade25268ed5f9656b8f70a7907d9a27",
+   "size": 5,
+   "sub_seed": 0
+  },
+  "p0g-5-erdos_renyi-p4-r0": {
+   "case_seed": 2062622345,
+   "depth": 4,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "input_cx": 72,
+   "kind": "erdos_renyi",
+   "rebased_sha": "50f17c0e1cc3c302d653f67fdc4aa5dd2e45068b2b8c2362c5f0714337d0f927",
+   "replicate": 0,
+   "sha": "3c08cd41d920f72eb43bfa6086ad9977c18ff28d953e1ca4f5395e2f048b4dbc",
+   "size": 5,
+   "sub_seed": 0
+  },
+  "p0g-5-erdos_renyi-p4-r1": {
+   "case_seed": 2301758677,
+   "depth": 4,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "input_cx": 72,
+   "kind": "erdos_renyi",
+   "rebased_sha": "d0574a10ded43b74eda0005864034b2a559c3577983f4f559b291ca748a8d44f",
+   "replicate": 1,
+   "sha": "5013aba4d975b1d0a025b01a300df363e130780876a142abb34be1e86b1d3649",
+   "size": 5,
+   "sub_seed": 0
+  },
+  "p0g-6-erdos_renyi-p1-r1": {
+   "case_seed": 585524245,
+   "depth": 1,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "input_cx": 12,
+   "kind": "erdos_renyi",
+   "rebased_sha": "10d2d5091cbf123b56e3c57b1fa9a42e1c95265a4143c785e7002eb637603ab4",
+   "replicate": 1,
+   "sha": "32bcf2dc44b605dd84632d1e98749fa3269089d9c54fdd20506a658f7063712f",
+   "size": 6,
+   "sub_seed": 0
+  },
+  "p0g-6-erdos_renyi-p2-r0": {
+   "case_seed": 2732570170,
+   "depth": 2,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "input_cx": 52,
+   "kind": "erdos_renyi",
+   "rebased_sha": "a1e1fedabadf78cd17120a129ace24ee940c0dbd38d493b364e564de44695565",
+   "replicate": 0,
+   "sha": "e6284fcad9e603adaa5f033afd855e9bfb9ef4068a96817696689ac6f0439718",
+   "size": 6,
+   "sub_seed": 0
+  },
+  "p0g-6-erdos_renyi-p3-r1": {
+   "case_seed": 591066394,
+   "depth": 3,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "input_cx": 60,
+   "kind": "erdos_renyi",
+   "rebased_sha": "b18a3e68f57dda2ed4ecc016bb70e86b1dd896e228a0f1fe5a6b5f15dc5be111",
+   "replicate": 1,
+   "sha": "2f334d374d997e80ed3adcf38f8f229efbb2248d4f90bd19379ab1c14042c81f",
+   "size": 6,
+   "sub_seed": 0
+  },
+  "p0g-6-erdos_renyi-p4-r0": {
+   "case_seed": 616747749,
+   "depth": 4,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "input_cx": 72,
+   "kind": "erdos_renyi",
+   "rebased_sha": "4938cbee67d36dce9753eafcf76f5ab97bfa332128ec1e03d36599c6b1e7347a",
+   "replicate": 0,
+   "sha": "89f3d7ba06cb8f5f2e2139d297124591522ab2e77d803ce0b321624268b9ace6",
+   "size": 6,
+   "sub_seed": 0
+  },
+  "p0g-6-regular3-p1-r0": {
+   "case_seed": 1388220847,
+   "depth": 1,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "input_cx": 18,
+   "kind": "regular3",
+   "rebased_sha": "560db06993dbc0aa1e44831c696aca12f4012d69f037aeafc6bcc6db1cf511f6",
+   "replicate": 0,
+   "sha": "7d01e8ab3ba5d98cc49df3533e2d2e017c9bcefb9954b5cd01fa7f7d04c15bef",
+   "size": 6,
+   "sub_seed": 0
+  },
+  "p0g-6-regular3-p2-r1": {
+   "case_seed": 1265402235,
+   "depth": 2,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "input_cx": 36,
+   "kind": "regular3",
+   "rebased_sha": "9df39864a96c0f325d732de158fd954a1939b07451c268546a564e14bd1b200e",
+   "replicate": 1,
+   "sha": "67759a5681855d2625ff2818fc20588327f83564b813c9bb0f47efadc4eadf4b",
+   "size": 6,
+   "sub_seed": 0
+  },
+  "p0g-6-regular3-p3-r0": {
+   "case_seed": 151159359,
+   "depth": 3,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "input_cx": 54,
+   "kind": "regular3",
+   "rebased_sha": "ac4f03bf3efd4528667a47f7d85f2cc0d890cbb804dfda135dc020c4faff9029",
+   "replicate": 0,
+   "sha": "1260e9ba373b9613d86fc58bd2d6b5de521b3962d94749ee778e0689cbb1b812",
+   "size": 6,
+   "sub_seed": 0
+  },
+  "p0g-6-regular3-p4-r1": {
+   "case_seed": 1526250021,
+   "depth": 4,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "input_cx": 72,
+   "kind": "regular3",
+   "rebased_sha": "22f0a950d2d5c89de2bd4384532073340dd96204ab6698041a127329e9380fb8",
+   "replicate": 1,
+   "sha": "5608ac6adbe20319936c6ba8c4dcec43eff03cb8aba578f86e4f86f5ccd503f4",
+   "size": 6,
+   "sub_seed": 1
+  },
+  "p0g-7-erdos_renyi-p1-r1": {
+   "case_seed": 1050419052,
+   "depth": 1,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "input_cx": 26,
+   "kind": "erdos_renyi",
+   "rebased_sha": "b0ce1eff6cfd44eb4ea3c293927d12e7f057eaae0adb2cddc8f7a71aa2f83104",
+   "replicate": 1,
+   "sha": "a81bf0c00df3ff1a113393c0ac470fc359166de11677acb6d253bce7e9640b71",
+   "size": 7,
+   "sub_seed": 1
+  },
+  "p0g-7-erdos_renyi-p2-r0": {
+   "case_seed": 2655625455,
+   "depth": 2,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "input_cx": 48,
+   "kind": "erdos_renyi",
+   "rebased_sha": "9932b5d5487d15120251165f830f6f7ad51cb7c846c27f580afe111648587ae5",
+   "replicate": 0,
+   "sha": "29ef6b5a2b230217468e95437a8bc1f5d593e9c62f72b3bcef42c912f5f11ae5",
+   "size": 7,
+   "sub_seed": 0
+  },
+  "p0g-7-erdos_renyi-p3-r1": {
+   "case_seed": 685988198,
+   "depth": 3,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "input_cx": 66,
+   "kind": "erdos_renyi",
+   "rebased_sha": "e127b40f365ddb0790689de87533012b18afbf1fbbccb6d92851fc5f1a77fb67",
+   "replicate": 1,
+   "sha": "a7cfe28ae8a1afd74783f59da2a01f6548f00db11e0e863030a2f48bb3cfef5e",
+   "size": 7,
+   "sub_seed": 0
+  },
+  "p0g-7-erdos_renyi-p4-r0": {
+   "case_seed": 1949538628,
+   "depth": 4,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "input_cx": 88,
+   "kind": "erdos_renyi",
+   "rebased_sha": "9aec9f0d8813e343df1b2112c049c517fa82ca117f239e555ffbf0ea0aebe6be",
+   "replicate": 0,
+   "sha": "e0e505e202e0768e8c4698c6b5f24d37e8ce03f3048621f004e5afb515f84af2",
+   "size": 7,
+   "sub_seed": 0
+  },
+  "p0g-7-regular4-p1-r0": {
+   "case_seed": 715142960,
+   "depth": 1,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "input_cx": 28,
+   "kind": "regular4",
+   "rebased_sha": "a54399ee4ecd1aeb73995b146fa767d6908ba2dadfa5b651fb1e34a5e30cac0a",
+   "replicate": 0,
+   "sha": "e9ccc121155a50d31b996c63ae0aa8307ab9e5346feb72a2e0791efd5c48057c",
+   "size": 7,
+   "sub_seed": 0
+  },
+  "p0g-7-regular4-p2-r1": {
+   "case_seed": 762278818,
+   "depth": 2,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "input_cx": 56,
+   "kind": "regular4",
+   "rebased_sha": "92e5dc6d7a172664ebf4f5be236d708a8a1eea1441d5e990f4ce31a8e63cea97",
+   "replicate": 1,
+   "sha": "098a4895cc6a37765974b1d3652315c0c64efdf9fb1644a61dfc4c864e524492",
+   "size": 7,
+   "sub_seed": 0
+  },
+  "p0g-7-regular4-p3-r0": {
+   "case_seed": 905649173,
+   "depth": 3,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "input_cx": 84,
+   "kind": "regular4",
+   "rebased_sha": "245442662e47b7b909ebaa0ff43c4d90115239fe626b2996c680c604fc2182f7",
+   "replicate": 0,
+   "sha": "1ca836fa5f04ee331c9dfeddc842a48164847d1d6e3ae04abfec55bf49de1933",
+   "size": 7,
+   "sub_seed": 0
+  },
+  "p0g-7-regular4-p4-r1": {
+   "case_seed": 1632812484,
+   "depth": 4,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "input_cx": 112,
+   "kind": "regular4",
+   "rebased_sha": "ca2aa22aa17737888df4da9c7426f7aded2cae85412ee1b437c19f7cf4c66c0d",
+   "replicate": 1,
+   "sha": "b3bec553822ba8b25269ebe5bde9ecce279a3bd1bf6590daa18c0ab88a9128a1",
+   "size": 7,
+   "sub_seed": 0
+  }
+ },
+ "order": [
+  "p0g-6-erdos_renyi-p1-r1",
+  "p0g-7-regular4-p3-r0",
+  "p0g-5-erdos_renyi-p2-r0",
+  "p0g-6-erdos_renyi-p3-r1",
+  "p0g-6-regular3-p2-r1",
+  "p0g-5-erdos_renyi-p2-r1",
+  "p0g-7-erdos_renyi-p4-r0",
+  "p0g-7-erdos_renyi-p1-r1",
+  "p0g-6-regular3-p4-r1",
+  "p0g-5-erdos_renyi-p4-r0",
+  "p0g-6-erdos_renyi-p2-r0",
+  "p0g-5-erdos_renyi-p1-r0",
+  "p0g-5-erdos_renyi-p4-r1",
+  "p0g-7-regular4-p4-r1",
+  "p0g-5-erdos_renyi-p3-r0",
+  "p0g-6-regular3-p1-r0",
+  "p0g-5-erdos_renyi-p1-r1",
+  "p0g-7-erdos_renyi-p3-r1",
+  "p0g-7-regular4-p2-r1",
+  "p0g-6-erdos_renyi-p4-r0",
+  "p0g-5-erdos_renyi-p3-r1",
+  "p0g-7-regular4-p1-r0",
+  "p0g-7-erdos_renyi-p2-r0",
+  "p0g-6-regular3-p3-r0"
+ ],
+ "qiskit": "2.5.2",
+ "seed": 706386249
+}

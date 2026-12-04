@@ -1,0 +1,163 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "fixture": "eq_cx_pair_removed",
+   "kind": "known_equivalent",
+   "mode": "exact",
+   "expected": "proven_equivalent",
+   "got": "proven_equivalent",
+   "verdict": "equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "eq_global_phase_only",
+   "kind": "known_equivalent",
+   "mode": "exact",
+   "expected": "proven_equivalent",
+   "got": "proven_equivalent",
+   "verdict": "equivalent_up_to_global_phase",
+   "ok": true
+  },
+  {
+   "fixture": "neq_cx_direction",
+   "kind": "known_not_equivalent",
+   "mode": "exact",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "neq_rz_plus_1e-5",
+   "kind": "known_not_equivalent",
+   "mode": "exact",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "neq_rz_plus_1e-5_approximate",
+   "kind": "known_not_equivalent",
+   "mode": "approximate",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control13_rx_plus_1e-5_a",
+   "kind": "control_13",
+   "mode": "exact",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control13_rx_plus_1e-5_b",
+   "kind": "control_13",
+   "mode": "exact",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control1_swap_crz_swap",
+   "kind": "control_1",
+   "mode": "exact",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control10_real_output_global_phase",
+   "kind": "control_10",
+   "mode": "exact",
+   "expected": "proven_equivalent",
+   "got": "proven_equivalent",
+   "verdict": "equivalent_up_to_global_phase",
+   "ok": true
+  },
+  {
+   "fixture": "control11_rz_plus_1e-9",
+   "kind": "control_11",
+   "mode": "exact",
+   "expected": "proven_equivalent",
+   "got": "proven_equivalent",
+   "verdict": "equivalent",
+   "dense": {
+    "projective_distance": 4.999999729488073e-10,
+    "expected": [
+     4e-10,
+     6e-10
+    ]
+   },
+   "ok": true
+  },
+  {
+   "fixture": "control12_rz_1e-7_cx_exact",
+   "kind": "control_12",
+   "mode": "exact",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control12_rz_1e-7_cx_approximate",
+   "kind": "control_12",
+   "mode": "approximate",
+   "expected": "equivalent_within_bound",
+   "got": "equivalent_within_bound",
+   "verdict": "equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control13_ry_plus_1e-5_exact",
+   "kind": "control_13",
+   "mode": "exact",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control13_rx_plus_1e-5_approximate",
+   "kind": "control_13",
+   "mode": "approximate",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control13_ry_plus_1e-5_approximate",
+   "kind": "control_13",
+   "mode": "approximate",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "ok": true
+  },
+  {
+   "fixture": "control14_rz_2e-6_vs_none",
+   "kind": "control_14",
+   "mode": "approximate",
+   "expected": "not_equivalent",
+   "got": "not_equivalent",
+   "verdict": "not_equivalent",
+   "dense": {
+    "projective_distance": 9.999999999998333e-07,
+    "expected": [
+     9e-07,
+     1.1e-06
+    ]
+   },
+   "ok": true
+  }
+ ]
+}

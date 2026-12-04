@@ -12,6 +12,8 @@ gate count and the frozen tolerance; checks the 40 base circuits against bases.j
 PyZX positive control) from its data.
 Result 4: re-applies the pre-registered outcome classes to the Quasar rows, recomputes the counts and the re-check.
 Result 5: recounts the survey's Table 2 and its separate group from data/survey/papers.csv.
+Result 6: checks the P0g circuits against the seed and their hashes, recounts every graded output, re-applies the rule
+(C over G, P over C, P over G, per size) and recomputes the non-scoring GUOQ repeat.
 Every file is checked against SHA256SUMS, and every file must be listed there.
 """
 import csv
@@ -219,6 +221,66 @@ def check_quasar():
     return bool(ok)
 
 
+P0G_EXPECTED = {"C over G": (0.944474, 0.91121, 0.977776), "P over C": (1.086734, 1.036455, 1.141897),
+                "P over G": (1.026392, 1.002787, 1.054187), "size 5": (0.883927, 0.831417, 0.93949),
+                "size 6": (0.961902, 0.917779, 1.004289), "size 7": (0.990882, 0.955361, 1.034333),
+                "C over G repeat": (0.935529, 0.904613, 0.967493)}
+P0G_PASSES = {"proven_equivalent", "equivalent_within_bound"}
+
+
+def cx_count(text):
+    return sum(1 for line in text.splitlines() if line.strip().startswith("cx "))
+
+
+def check_p0g():
+    """Result 6: the P0g rule (C over G, upper bound below 1.00; kill line if both P ratios are below 1.00)."""
+    ok = True
+    sel = json.load(open("data/p0g/selection.json", encoding="utf-8"))
+    seed_ok = int(sel["block_hash"][-8:], 16) == sel["seed"] and sel["block_hash"].startswith("0" * 8)
+    bad = [n for n, v in sel["circuits"].items()
+           if text_hash(Path(f"data/p0g/circuits/{n}.qasm").read_text(encoding="utf-8")) != v["sha"]
+           or cx_count(Path(f"data/p0g/circuits/{n}.qasm").read_text(encoding="utf-8")) != v["input_cx"]]
+    verdict(seed_ok and not bad and len(sel["circuits"]) == 24,
+            f"Result 6 circuits: seed {sel['seed']} from the block hash's last 8 hex digits; "
+            f"{24 - len(bad)} of {len(sel['circuits'])} circuits match their hashes and input counts")
+    ok &= seed_ok and not bad and len(sel["circuits"]) == 24
+    rows = jsonl("data/p0g/records.jsonl")
+    score, wrong = {}, []
+    for r in rows:
+        out = Path(f"data/p0g/outputs/{r['arm']}/{r['circuit']}.qasm")
+        passed = r["cls"] in P0G_PASSES
+        if passed != r["passed"] or (passed and (not out.is_file() or cx_count(out.read_text(encoding="utf-8")) != r["out_cx"])):
+            wrong.append((r["circuit"], r["arm"]))
+        score[(r["circuit"], r["arm"])] = r["out_cx"] if passed else r["input_cx"]  # a failed check scores the input
+    names = sorted(sel["circuits"])
+    complete = [n for n in names if all((n, a) in score for a in "CGP")]
+    classes = Counter(r["cls"] for r in rows)
+    verdict(not wrong and len(rows) == 72, f"Result 6 records: {len(rows)}, {len(complete)} circuits with all three arms, "
+            f"classes {dict(sorted(classes.items()))}; outputs recounted, {len(wrong)} disagree")
+    ok &= not wrong and len(rows) == 72
+
+    def ratio(first, second, subset):
+        pairs = [(score[(n, first)], score[(n, second)]) for n in subset]
+        return (round(geomean(pairs), 6), *interval(pairs))
+
+    got = {"C over G": ratio("G", "C", complete), "P over C": ratio("C", "P", complete),
+           "P over G": ratio("G", "P", complete)}
+    for size in (5, 6, 7):
+        got[f"size {size}"] = ratio("G", "C", [n for n in complete if sel["circuits"][n]["size"] == size])
+    repeat = {r["circuit"]: (r["out_cx"] if r["cls"] in P0G_PASSES else r["input_cx"]) for r in jsonl("data/p0g/g-repeat/records.jsonl")}
+    pairs = [(repeat[n], score[(n, "C")]) for n in names]
+    got["C over G repeat"] = (round(geomean(pairs), 6), *interval(pairs))
+    for name, value in got.items():
+        same = value == P0G_EXPECTED[name]
+        ok &= same
+        verdict(same, f"Result 6 {name}: ratio {value[0]}, 95% interval {value[1]} to {value[2]}")
+    passed = got["C over G"][2] < 1.0 and len(complete) >= 20
+    kill = got["P over C"][2] < 1.0 and got["P over G"][2] < 1.0
+    verdict(passed and not kill, f"Result 6 outcome: {'pass' if passed else 'null'}; kill line {'met' if kill else 'not met'}")
+    ok &= passed and not kill
+    return ok
+
+
 def main():
     ok = True
     rows = list(csv.DictReader(open("data/qaoa/results.csv", encoding="utf-8")))
@@ -305,6 +367,7 @@ def main():
 
     ok &= check_pyzx()
     ok &= check_quasar()
+    ok &= check_p0g()
 
     sums = [line.split("  ", 1) for line in Path("SHA256SUMS").read_text(encoding="utf-8").splitlines()]
     wrong = [n for h, n in sums if not Path(n).is_file() or hashlib.sha256(Path(n).read_bytes()).hexdigest() != h]
