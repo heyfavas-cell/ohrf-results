@@ -1,0 +1,6 @@
+seed 20261207
+source papers.csv sha256 f76c9463978c23f17a936dc276f3cc002f72f88b897ca2575f0634fcb50a3328
+rows 2 3 6 7 10 20 22 35 38 40
+drawn 2026-12-07 14:56
+note: the draft paper's text already states or hints at our label for rows 2 (Quasar), 3 (tzap), 7 (GUOQ) and 22 (AlphaTensor-Quantum). No redraw (a redraw after seeing the draw would be selection). Report agreement on all 10 and separately on the other 6 (rows 6, 10, 20, 35, 38, 40).
+compare: after the readers reply, map A-F to papers.csv labels and check papers.csv still hashes to the sha256 above.

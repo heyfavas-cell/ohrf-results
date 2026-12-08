@@ -1,0 +1,12 @@
+1 E p3, p4, p12 Soundness by semantic constraints and equivalence-class extraction; no output equivalence check reported in evaluation.
+2 C p7, p10 QCEC on a large set of small circuits and one large output; others only simulated on some states. Also Lean proof (E).
+3 A p1, p6, p13 Every returned circuit certified by ZX full reduction or tensor fallback; 400/400 certified. Numeric fallback has tolerance (B).
+4 E p6 (Thm 5.3), p5 (Thm 4.2) Correctness theorem and summed epsilon bound; evaluation reports no check of final outputs.
+5 C p3 Numerical checks of diamond distance within budget on example circuits (Fig. 3); error bounded analytically too (E).
+6 A p1, p6-7, p20 Whole-circuit certificate (dense, QCEC, decision diagrams) gates every output up to global phase; epsilon>0 uses norm test (B).
+7 C p19-20 (5.3) feynver run after each compile step wherever practical; sound but incomplete, so not all circuits verified.
+8 C p14 (VIII.H), p36 State-vector check up to 20 qubits, QCEC on 420 or 220 larger outputs; many inconclusive, large suite unverified.
+9 E p1, p3.3 Functionally equivalent SAT rewrites and valid commutation rules; no output equivalence check or test reported.
+10 E p14-15 (Thm 5.1, Sec 6) Rewrites sound by algebraic reasoning on semantics; Quimb simulator mentioned only as testing tool, no output check.
+reader: reader-2 (fresh subagent), claude-sonnet-5-5, fresh context yes, seen our labels before no
+time: 2.8 minutes measured (agent wall time 168 s; the reader's own date readings 15:12:29 to 15:14:57, 2.5 min); text read via term hits in context, 26 tool calls

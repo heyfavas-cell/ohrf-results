@@ -1,0 +1,26 @@
+sheet survey-row survey-label | reader-1 | reader-2 | reader-3 | reader-4
+1 2 by construction | by construction | by construction | by construction | by construction
+2 3 sample | sample | sample | sample | sample
+3 6 all (exact) | all (exact) | all (exact) | all (exact) | all (exact)
+4 7 by construction | by construction | by construction | by construction | by construction
+5 10 sample | sample | sample | sample | sample
+6 20 all (exact) | all (exact) | all (exact) | all (exact) | all (exact)
+7 22 sample | sample | sample | sample | by construction *
+8 35 sample | sample | sample | sample | sample
+9 38 by construction | by construction | by construction | by construction | by construction
+10 40 by construction | by construction | by construction | by construction | by construction
+
+reader-1: 10 of 10 agree with the survey; 6 of 6 on the rows the draft does not hint at
+reader-2: 10 of 10 agree with the survey; 6 of 6 on the rows the draft does not hint at
+reader-3: 10 of 10 agree with the survey; 6 of 6 on the rows the draft does not hint at
+reader-4: 9 of 10 agree with the survey; 6 of 6 on the rows the draft does not hint at
+sheet 1: majority by construction (4 of 4)
+sheet 2: majority sample (4 of 4)
+sheet 3: majority all (exact) (4 of 4)
+sheet 4: majority by construction (4 of 4)
+sheet 5: majority sample (4 of 4)
+sheet 6: majority all (exact) (4 of 4)
+sheet 7: majority sample (3 of 4)
+sheet 8: majority sample (4 of 4)
+sheet 9: majority by construction (4 of 4)
+sheet 10: majority by construction (4 of 4)

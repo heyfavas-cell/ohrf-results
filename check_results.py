@@ -71,7 +71,11 @@ def verdict(same, text):
 
 
 def pyzx_kind(row):
-    """The audit's rule (code/qopt_audit/oracle.py, observe) applied to the fields of one row."""
+    """The audit's rule (code/qopt_audit/oracle.py, observe) applied to the fields of one row.
+
+    The rule's within-tolerance step (a not-equivalent output whose distance is above 1e-9 and at most its gate
+    count times PyZX's 1e-9 per gate) is left out: the rows do not record gate counts, and check_pyzx confirms
+    that every flagged distance is above 1.69, which that step could reach only above 1.69 billion gates."""
     if row["kind"] == "crash":
         return "crash"
     if row["qcec"] in EQUIVALENT:
@@ -115,7 +119,8 @@ def check_pyzx():
             and not [i for i, (r, _d) in new.items() if r["qcec"] == "not_equivalent"]
             and all(old[i][0]["distance"] > 1.69 for i in flagged))
     ok &= verdict(same, f"PyZX 0.10.7: QCEC flagged {len(flagged)} of 46 known-bad outputs; the counted rule caught {len(counted)} of 46 "
-                        f"({round(100 * len(counted) / len(flagged))}%); on 0.10.8 the same cases give {dict(again)}, none flagged")
+                        f"({round(100 * len(counted) / len(flagged))}%); on 0.10.8 the same cases give {dict(again)}, none flagged; "
+                        f"every flagged distance is above 1.69, so the within-tolerance step cannot apply")
     return ok
 
 
@@ -274,6 +279,44 @@ def check_p0g():
         same = value == P0G_EXPECTED[name]
         ok &= same
         verdict(same, f"Result 6 {name}: ratio {value[0]}, 95% interval {value[1]} to {value[2]}")
+
+    # Added in v3.2: the controls run, the repeat's outputs, report.json and the report's two repeat readings.
+    controls = json.load(open("data/p0g/controls.json", encoding="utf-8"))
+    same = (controls["ok"] and len(controls["rows"]) == 16
+            and all(c["ok"] and c["expected"] == c["got"] for c in controls["rows"]))
+    ok &= verdict(same, f"Result 6 controls before any arm: {sum(c['ok'] for c in controls['rows'])} of "
+                        f"{len(controls['rows'])} as expected")
+    rep_rows = jsonl("data/p0g/g-repeat/records.jsonl")
+    off = [r["circuit"] for r in rep_rows if r["cls"] in P0G_PASSES and cx_count(
+        Path(f"data/p0g/g-repeat/outputs/{r['circuit']}.qasm").read_text(encoding="utf-8")) != r["out_cx"]]
+    ok &= verdict(not off and len(rep_rows) == 24, f"Result 6 GUOQ repeat: {len(rep_rows)} records, outputs recounted, {len(off)} disagree")
+    report = json.load(open("data/p0g/report.json", encoding="utf-8"))
+    core = {a: round(sum(r["cpu_s"] for r in rows if r["arm"] == a), 1) for a in "CGP"}
+    wtl = [sum(score[(n, "C")] < score[(n, "G")] for n in names), sum(score[(n, "C")] == score[(n, "G")] for n in names),
+           sum(score[(n, "C")] > score[(n, "G")] for n in names)]
+    as_report = lambda key: (got[key][0], *got[key][1:])
+    same = (report["circuits_complete"] == len(complete) and not report["dry"] and report["core_seconds"] == core
+            and report["check_failures"] == {a: sum(1 for r in rows if r["arm"] == a and r["cls"] not in P0G_PASSES) for a in "CGP"}
+            and (report["primary_C_over_G"]["ratio"], *report["primary_C_over_G"]["ci95"]) == as_report("C over G")
+            and (report["P_over_C"]["ratio"], *report["P_over_C"]["ci95"]) == as_report("P over C")
+            and (report["P_over_G"]["ratio"], *report["P_over_G"]["ci95"]) == as_report("P over G")
+            and all((report["secondary_per_size"][s]["ratio"], *report["secondary_per_size"][s]["ci95"]) == as_report(f"size {s}")
+                    for s in ("5", "6", "7"))
+            and report["C_vs_G_win_tie_loss"] == wtl and report["outcome"] == "pass" and report["kill_line"] is False)
+    ok &= verdict(same, f"Result 6 report.json: ratios, intervals, outcome and win/tie/loss {wtl} as recomputed; "
+                        f"mean core-seconds C {core['C'] / 24:.2f}, G {core['G'] / 24:.2f}, P {core['P'] / 24:.2f}")
+    for label, pick, want in (("C over the mean of the two G runs", lambda g, h: (g + h) / 2, (0.940, 0.909, 0.972)),
+                              ("C over the better of the two G runs", min, (0.953, 0.925, 0.982))):
+        pairs = [(pick(score[(n, "G")], repeat[n]), score[(n, "C")]) for n in names]
+        value = (round(geomean(pairs), 6), *interval(pairs))
+        ok &= verdict(tuple(round(v, 3) for v in value) == want,
+                      f"Result 6 {label}: {value[0]}, 95% interval {value[1]} to {value[2]}")
+    anchored = [m.groups() for m in re.finditer(r"(?m)^([0-9a-f]{64})  (\S+)$",
+                                               Path("reports/p0g-anchors/p0g-prereg.txt").read_text(encoding="utf-8"))]
+    here = [(h, p.replace("docs/plans/", "preregistrations/").replace("spikes/", "code/")) for h, p in anchored]
+    match = sum(Path(p).is_file() and hashlib.sha256(Path(p).read_bytes()).hexdigest() == h for h, p in here)
+    ok &= verdict(match == len(here) == 16, f"Result 6 stamped pre-registration: {match} of {len(here)} file hashes match "
+                                             f"the files here (lab paths mapped as in 'Changes for publication')")
     passed = got["C over G"][2] < 1.0 and len(complete) >= 20
     kill = got["P over C"][2] < 1.0 and got["P over G"][2] < 1.0
     verdict(passed and not kill, f"Result 6 outcome: {'pass' if passed else 'null'}; kill line {'met' if kill else 'not met'}")

@@ -1,0 +1,8 @@
+reader-1 prompt (Agent tool, general-purpose, model sonnet, fresh context), 2026-12-07 ~15:11:
+You are a blind reader for a research survey. Read the brief at <brief-folder>\BRIEF.md and follow it exactly. The 10 PDFs are in the papers\ folder next to it.
+Strict rules:
+- Read ONLY BRIEF.md and the 10 PDFs in that papers\ folder. Do not open any other file or folder anywhere (no CSV, no paper drafts, no study notes, no mail, no repo files), and do not search the web.
+- Use the Read tool on each PDF with the pages parameter (at most 20 pages per call); for long papers read the abstract, introduction contributions, evaluation/experiments, any correctness/verification/soundness section, limitations and artifact sections. Use Grep only inside the papers folder if useful (PDF text may not grep well; reading is the main method).
+- Label what each paper STATES about checking its final output circuits, using labels A-F from the brief. Give the page or section the label rests on and one short reason. If two labels fit, give your pick first and the other in the reason.
+- Do not send mail. Return your answer as your final message, in exactly the answer format of the brief, with the reader line: "reader: reader-1 blind reader, Claude Sonnet 5.5, fresh context yes, seen our labels before no". For the time line, write the wall-clock minutes from your start to your finish (read the clock with the date command at start and end via Bash: date '+%H:%M').
+(Reader's own note: Read could not render PDFs; it used pdftotext into a scratch folder and grepped that text.)

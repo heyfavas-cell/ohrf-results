@@ -64,7 +64,12 @@ A second method of our own agrees on 7 of the 8. The plan fixed the rule before 
 
 **What a later check found.** After the results were known, we looked at the 8 for qubit reordering, layout and file-assembly causes (Addendum 2 of the plan, post hoc). No qubit reordering or file difference explains any of them. Registers, touched qubits, and the absence of measurements, resets and ancillas are the same in each input and output. 3 pairs (mod_mult_55, rd53_131, sf_274) differ from the input by a diagonal phase operator only. Such a difference leaves the result unchanged when the circuit runs on a computational-basis input and is measured in that basis. It does change the operator. 3 pairs (vqe_uccsd_n4, vqe_nativegates_ibm_tket_8, vqe_4) are not of that kind. tof_10 looks like the diagonal kind on 5 inputs. csum_mux_9 was not tested beyond QCEC. We also tested the rewrite rules in the artifact's three rule files, each rule alone, on random angles. Every parsed rule is exact or equal up to global phase, and none is a relative-phase rule: 33 exact and 5 global-phase in `rules.txt`, 2,408 and 520 in `rules_pairwise.txt`, 9,011 and 0 in `rules_full.txt`. So the rules alone do not explain the 3 diagonal-phase pairs. The rules were tested in isolation, not as applied inside the optimizer, and rules in which two names stand for the same qubit were not tested. 112 `rz 0` rules (identity) were not parsed. This check makes no claim about the cause. The authors have since given one, below.
 
-**Also reported.** 9 TFIM pairs: QCEC says equivalent, and our second method, at a tolerance of 1e-9, shows differences of 2e-8 to 3e-7. The two agree at 2.5e-7. We report this as a disagreement. 5 output files declare register `node` but use `q`, so they are not valid OpenQASM as published. They were unresolved in the first pass. They are proven equivalent after renaming the declaration, a repair the plan's Addendum 1 fixed before the rerun.
+**Also reported.** 9 TFIM pairs, counted among the 193: QCEC 3.11.0 says equivalent, and our second method, at a tolerance of 1e-9, shows differences of 2.4e-8 to 2.5e-7. The two agree at 2.5e-7. We report this as a disagreement. *Found after the release, and not part of the plan:*
+- QCEC 3.11.0 accepted differences off the diagonal of up to about 1e-4 while it held phases to 1e-8. That is QCEC issue 1134 [17], opened 2026-11-06 and fixed in 3.12.0 on 2026-11-08.
+- Re-run on 3.12.0 with the audit's first stage, QCEC says not equivalent for all 9. It says equivalent for 2 TFIM pairs where the two methods had agreed.
+- The 10 proven pairs that rest on QCEC alone (all their angles are multiples of π/4) were re-run the same way, and all 10 are equivalent.
+
+The counts above follow the plan and are unchanged. 5 output files declare register `node` but use `q`, so they are not valid OpenQASM as published. They were unresolved in the first pass. They are proven equivalent after renaming the declaration, a repair the plan's Addendum 1 fixed before the rerun.
 
 **What the authors said.** They replied on 2026-11-19 and 2026-11-20, and asked us to publish these lines, attributed to the Quasar authors:
 
@@ -73,6 +78,11 @@ A second method of our own agrees on 7 of the 8. The plan fixed the rule before 
 We have not yet checked the fixed files. The authors will publish a new version of the artifact, and we will re-check the 8 pairs on it and report the result in a later release.
 
 **A rule in the optimizer's code.** Reading the code, we found that the rule `cx_theta_cancellation` in `dag-eg/src/rewrite.rs` (VeriGu/Quasar, commit 89dfae5) is encoded as `cx qc qt`, while its comment says `cx qt qc`. Only the commented version passes our matrix check. The authors confirmed that the encoded rule is mistyped and that the commented version is what they intended, and they will fix it in the next version of the artifact. We do not claim that this rule produced any of the published outputs.
+
+**Status on 2026-12-08:**
+- Reported to the authors: the 8 pairs on 2026-11-05 and the rule on 2026-11-06.
+- Confirmed by them: all 9. They gave the causes of the 8 pairs (7 printing, 1 packaging) on 2026-11-19 and confirmed the rule on 2026-11-20.
+- Fixed and checked by us: 0 of 9, because the new version of the artifact is not public yet.
 
 **The authors were contacted on 2026-11-05.** Our policy keeps a result about someone else's published work private until its authors have had the chance to look (see Results about other people's work). This release was made after that wait.
 
@@ -87,7 +97,7 @@ We read 40 papers from 2024 to 2026 that propose a quantum-circuit optimizer or 
 - **It does not say any output is wrong.** A paper that states no check may still produce correct circuits; it reports no evidence that it does.
 
 Table 2. What 40 optimizer papers state about checking their final outputs (corpus frozen on 2026-11-25; labels as of 2026-11-27).
-- *All:* every final output is checked against its input by a named method. A comparison of full unitaries or tensors at floating-point tolerance counts as exact; a fidelity or distance budget counts as approximate.
+- *All:* every final output is checked against its input by a named method. A comparison of full unitaries or tensors counts as exact; the four exact checks here use an elementwise tolerance of 1e-7 or tighter. A fidelity or distance budget counts as approximate. A library's default can be much looser: Qiskit 2.6.1's `Operator.equiv` at its defaults passes a 1e-5 radian error on one rotation.
 - *Sample:* some final outputs are checked.
 - *Per-step only:* each local rewrite is checked during the search, but no final output is.
 - *By construction:* correctness is argued from sound rules, constraints or proofs about the algorithm, and no output check is reported.
@@ -107,7 +117,7 @@ Each label rests on a section or position in the paper, given in `data/survey/pa
 
 **The four exact checks:**
 - BOPS [7]: every output, with undecided candidates rejected;
-- QCPT [8]: a dense unitary up to 12 qubits, QCEC above;
+- QCPT [8]: a dense unitary up to 12 qubits (elementwise 1e-7), QCEC above (trace threshold 1e-12);
 - VarTODD [9]: an external evaluator compares each candidate's signature tensor;
 - AlchemQ [15]: every output ships a certificate, by ZX-calculus reduction or, for 16 of its 400 results (circuits of up to 6 qubits), a numeric tensor comparison (elementwise tolerance 1e-9 in the archived run it reports; a normalized residual of at most 2e-6 in its later protocol). Its verifier shares one PyZX implementation with its certifier, which the paper names as a limitation.
 
@@ -120,6 +130,8 @@ Their public code is a separate matter:
 - tzap's tests check its 23 smallest benchmarks.
 
 **A separate group, counted apart.** 9 more papers from 2026 fall outside this optimizer scope: AI-driven circuit search, verified compilers, placement, pulse timing and error-correction circuits. 7 of the 9 check or prove every output. Three of them are verified compilers, whose machine-checked proofs cover the compiler's own code. We report the group beside Table 2, not inside it, because a search driven by an agent needs a checker in its loop and a verified compiler proves its outputs by theorem. Mixing the two kinds of paper would blur both shares.
+
+**Read after the freeze, not counted.** GraftQ (Li, Chen and Zhang, arXiv 2611.35822 v1, 26 November 2026) is an optimizer in this table's scope, but it is dated after the corpus froze, so it stays out of every count above. Adding a paper because we happened to read it would pick the corpus by hand. By the table's rule it would be *all, approximate*. It checks every selected output exactly against a PyZX reference circuit (section 6.1 and appendix D.4: 80,674 outputs, none rejected). It checks that reference against the input only by fidelity on one random state, at tolerance 1e-6 (section 4.2). Its figure of up to 94.1% is a solve rate, the share of inputs with at least one valid candidate, and not a share of wrong outputs. Read 2026-12-06. Its public code (github.com/Xiao-diLi/GraftQ at `56f884b4ae`) holds the model and the checker, but not the test circuits or the outputs.
 
 **How the papers were found and read:**
 - **Search:**
@@ -147,12 +159,29 @@ Their public code is a separate matter:
   - **Which 6:** the three most-quoted papers (two that the exact count then rested on, BOPS and AlphaTensor-Quantum [10], and tzap, behind the leading-optimizer line), plus the three most recent additions. They were chosen on 2026-11-25.
   - **Result:** 5 of 6 agreed on first reading. On AlphaTensor-Quantum it read "sample" where we had "all, qualified". We adopted "sample": every decomposition is checked exactly at the tensor level, but the circuit-level checks ran only where practical, and not every decomposition was turned back into a circuit.
   - **Limits:** the 6 are not a random sample, and a reader of the same model family is not independent.
+- **Random second reading (2026-12-07, after this table's labels):** 10 of the 40, drawn by a seed declared before the draw. Four readers labelled them from the PDFs alone, each in a fresh context that had not seen our labels. Each answer was sealed with a hash before we compared. Files, prompts and the comparison are in `data/survey/second-reading/`.
+  - **Readers:**
+    - three Claude Sonnet 5.5 instances, which share one model and one method, so they are close to one reading;
+    - one Gemini instance (`gemini-4-hydrogen-high`), started by a chat that had read the v3.0 table, though the reader itself saw only the brief and the PDFs.
+
+    They read the passages around check terms, not whole papers.
+  - **Result:** the three Claude readers agreed with all 10 labels. The Gemini reader agreed with 9. On AlphaTensor-Quantum [10] it read "by construction" where we have "sample". That paper has now drawn three labels: "all, qualified" at first, then "sample", then "by construction". It is the least firm label in the table. Read as "by construction", the headline would be 28 of 40.
+  - **Limits:**
+    - The 10 papers carry only three of the six labels: by construction, sample and all, exact. Per-step only, approximate and not stated were not tested.
+    - Every reader, like every labeller, was an AI model. No person has re-read these papers.
 
 **What this result does not say:**
 - It does not say any paper's outputs are wrong.
 - It does not describe what code does. A paper that states no output check may ship code that checks every output; QALM's does.
 - It does not judge rules or proofs. "By construction" means the paper argues correctness; it does not mean the argument fails.
-- It is not a census. At least three 2024 to 2026 optimizer papers we know of are missing because the search did not find them: Quarl, BQSKit's resynthesis work and Qiskit's AI transpiler. Adding all three would put the no-check share between 27 of 43 (63%) and 30 of 43 (70%).
+- It is not a census. At least three 2024 to 2026 optimizer papers we know of are missing because the search did not find them: Quarl, BQSKit's resynthesis work and Qiskit's AI transpiler. Adding all three would put the no-check share between 27 of 43 (63%) and 30 of 43 (70%). After the freeze we labelled them by the same rules, from their text, with one reader:
+  - Quarl (arXiv 2307.10120 v1 read; the PACMPL 2024 version not read): by construction.
+  - The AI transpiler, Kremer et al. (arXiv 2405.13196): by construction.
+  - BQSKit's resynthesis work is several papers, and we labelled one of them, Kalloor et al. (arXiv 2510.18000): sample.
+
+  With them, 29 of 43 (67%) state no check. That's inside the range, and Table 2 is unchanged. Quarl is dated 2023 on arXiv. Without it the figure is 28 of 42. The other BQSKit papers are unread.
+
+  Three is far from the whole gap. After the freeze, a separate list (2024 to 2026 papers citing Quartz or VOQC) held 16 of our 40 and 20 more papers that meet the inclusion rule. Those 20 were screened by abstract, by one reader. By a two-list estimate, the 40 are about half of the qualifying papers or fewer. We labelled 8 of the 20 by the same rules, read in a seeded order. We skipped 4 papers in that order because we could not read them, so the 8 lean toward papers on arXiv. Of the 8, 4 state no check of any final output (3 to 5 on two borderline calls), and none states an exact check of every output. So 27 of 40 describes this corpus. It is not a measured rate for the field.
 - One exact check compares tensors, not circuits. VarTODD [9] checks each candidate's signature tensor; we count it as exact. Read strictly as a check of the circuits themselves, the exact count would be 3 of 40.
 
 ## Result 6: on small QAOA circuits, the pass-order search kept fewer CNOTs than GUOQ
@@ -189,10 +218,10 @@ Each record gives the full method. This table collects the settings a reader nee
 | 2, addendum | PyZX 0.10.7 and 0.10.8, with Qiskit 2.5.2 and pytket 2.18.4, Python 3.13 | The audit's pipeline, QCEC 3.10.2 | PyZX 1e-9 per gate | As the audit | 100 cases of up to 10 qubits |
 | 3 | `claude-opus-5-5` (effort high, official CLI) and `gemini-4-argon` (thinking level high, API) | Not a checker study: blind grading of draft reports | Not applicable | Case draw `random.Random(int("d6d2b83", 16))` | 3.81 USD booked of an 8 USD cap |
 | 4 | Quasar's published outputs [3, 4] | QCEC 3.11.0 (mqt-core 3.11.0): alternating checker with a ZX fallback and a stabilizer-state simulation stage, up to global phase, identity layout, hard timeouts of 90 to 150 s per stage | QCEC defaults. Second method: dense unitary up to 11 qubits at 1e-9, three random states up to 20 qubits, QCEC's ZX and construction checkers beyond | Not applicable | 2,147 of 7,200 CPU seconds |
-| 5 | The text of 40 optimizer papers, 2024 to 2026 (`data/survey/papers.csv`) | Not a checker study: labels from the paper text, each with its locator; blind second reading of 6 papers by a separate instance of the same model family | Not applicable | Not applicable | Reading only |
+| 5 | The text of 40 optimizer papers, 2024 to 2026 (`data/survey/papers.csv`) | Not a checker study: labels from the paper text, each with its locator; blind second reading of 6 papers by a separate instance of the same model family; random second reading of 10 by three Claude readers and one Gemini reader | Not applicable | Draw seed 20261207 | Reading only |
 | 6 | The frozen search of Result 1 (Qiskit 2.5.2, pytket 2.18.4, PyZX 0.10.7); GUOQ [1] as `wisq` at `97c12a5`, objective TWO_Q; PhasePoly [16] at `03c278f`, search bounds 1000 and 1000 | QCEC 3.12.0 (mqt-core 3.12.0), the QSymb re-test's grader (`code/qsymb_retest/grader.py`): exact mode for the search and PhasePoly, approximate mode at 1e-8 for GUOQ, with a dense distance beside each | 1e-8 for GUOQ; exact for the others | Circuit seed 706386249, from Bitcoin block 978647; search seed 1 | 2.8 core-hours, 1 CPU and 4 GB per arm, no network; the GUOQ repeat 2.0 more |
 
-**Hardware:** every result ran on one laptop, an ASUS ROG Strix G16 (Intel Core Ultra 9 275HX, 24 cores; 32 GB RAM, 31 GB usable; Windows 11 Home). **Data availability:** the figures `check_results.py` recomputes come from the files in `data/`; "What you cannot check here" names what rests on files that are not here. **Code availability:** `code/` holds the code that ran Results 1, 2 and 4, with its tests. Code is under `LICENSE`, data under `LICENSE-DATA`.
+**Hardware:** every result ran on one laptop, an ASUS ROG Strix G16 (Intel Core Ultra 9 275HX, 24 cores; 32 GB RAM, 31 GB usable; Windows 11 Home). **Data availability:** the figures `check_results.py` recomputes come from the files in `data/`; "What you cannot check here" names what rests on files that are not here. **Code availability:** `code/` holds the code that ran Results 1, 2, 4 and 6, with its tests. Code is under `LICENSE`, data under `LICENSE-DATA`.
 
 ## Check it yourself
 
@@ -202,11 +231,20 @@ Download this release from the DOI above (or clone the repository), then run, in
 python check_results.py
 ```
 
-It needs Python 3 and nothing else: no install, no network. It takes about 2 seconds on the laptop described above, and its last line is `ALL CHECKS PASS`. Any other last line means a check failed, and the lines above it name which.
+It needs Python 3 and nothing else: no install, no network. It takes about 4 seconds on the laptop described above, and its last line is `ALL CHECKS PASS`. Any other last line means a check failed, and the lines above it name which.
 
 It recomputes every figure in Result 1's table from `data/qaoa/results.csv` and applies its rule, sums the 27 timed runs in `data/qaoa/runs.csv` (27.032 h), recounts the 3,221 refusals by phase and block 6 by attempt, and recounts the exploratory passes (5 wins, 20 ties, 4 worse, 3 unverified; 0.9758). It applies the audit's rule to `data/audit/ledger.jsonl`, recomputing each row's tolerance flag from its distance, gate count and the frozen tolerance, checks the 40 audit base circuits against `bases.json`, and recomputes the addendum to Result 2 from its rows: the positive control's 46 and 32. For Result 5 it recounts Table 2 and the separate group from `data/survey/papers.csv` (40, 27 and 4; 9 and 7). For Result 4 it re-applies the plan's outcome classes to every row (193, 8, 0, and 9 disagreements) and recomputes the re-check of the 8, the rule check (the counts above) and the version check (201 identical pairs). It also checks the circuits, the frozen configuration and every file's hash, and fails if a file is missing from `SHA256SUMS`. It reads the checkers' recorded answers. It does not re-run QCEC, Qiskit or PyZX. To re-run a checker yourself, the "Reproduce" section of `code/quasar_output_audit/FOR_AUTHORS.md` re-checks two of Result 4's pairs (sf_274 and vqe_4) with QCEC 3.11.0 and the second method, in a fresh virtual environment, from the Quasar authors' public archive.
 
-For Result 6 it checks the 24 circuits against the seed and their hashes, recounts every graded output, re-applies the rule to all three ratios and the three sizes, and recomputes the GUOQ repeat.
+For Result 6 it checks:
+- the 24 circuits against the seed and their hashes;
+- every graded output, recounted;
+- the rule, re-applied to all three ratios and the three sizes;
+- the GUOQ repeat and its outputs, and the report's two readings of it (C over the mean, and over the better, of the two G runs);
+- the 16 controls run before any arm (`data/p0g/controls.json`);
+- `data/p0g/report.json` and the mean core-seconds per arm;
+- the 16 file hashes in the timestamped pre-registration text (`reports/p0g-anchors/p0g-prereg.txt`), against the files here.
+
+The controls run is checked as recorded, not re-run, because it needs QCEC. What each control tests is in `preregistrations/P0f-section-8-controls.md`.
 
 | Folder | What it holds |
 |---|---|
@@ -215,20 +253,20 @@ For Result 6 it checks the 24 circuits against the seed and their hashes, recoun
 | `data/qaoa/` | Result 1: one row per circuit (`results.csv`), every observation, the run ledger, the PC-guard refusals (`refusals.jsonl`), the exploratory pass rows, the 145 input circuits and GUOQ's output circuits |
 | `data/audit/` | Result 2: one row per witnessed difference, with the flags the rule reads (`ledger.jsonl`). `positive_control/` holds the addendum's rows |
 | `data/quasar/` | Result 4: one row per pair (`results.csv`), the raw stage records, the positive control, the re-check of the 8, and the Quasar archive's size and hashes (`source.json`) |
-| `data/survey/` | Result 5: one row per paper (`papers.csv`), 40 in Table 2 and 9 in the separate group, each with its label, the locator it rests on, its label history and the date read |
+| `data/survey/` | Result 5: one row per paper (`papers.csv`), 40 in Table 2 and 9 in the separate group, each with its label, the locator it rests on, its label history and the date read. `second-reading/` holds the random second reading: draw, brief, prompts, answers, seals and comparison (its own README says what the published copies change) |
 | `data/p0g/` | Result 6: the selection (`selection.json`), the 24 input circuits and the rebased inputs GUOQ read, one record per circuit and arm (`records.jsonl`), the scored report (`report.json`), the controls run before any arm, every arm's graded output (`outputs/`), and the GUOQ repeat (`g-repeat/`) |
 | `code/` | The code that ran Results 1, 2, 4 and 6, with its tests. Result 6's harness is `qopt_qaoa/p0g.py`, its grader `qsymb_retest/`, and its container files `qopt_qaoa/container/`. `quasar_output_audit/` holds Result 4's scripts, its notes, and the table of the 8 pairs (`FOR_AUTHORS.md`) |
 
 ## How to cite
 
-All versions: https://doi.org/10.5281/zenodo.23906909. Release v1.0 (Result 1): https://doi.org/10.5281/zenodo.23906910. Release v2.0 (Results 2 and 3): https://doi.org/10.5281/zenodo.23909578. Release v3.0 (the addendum to Result 2, and Results 4 and 5): https://doi.org/10.5281/zenodo.24791045. Release v3.1 (Result 6) gets its own DOI from Zenodo under the all-versions DOI. GitHub's "Cite this repository" button gives the same from `CITATION.cff`.
+All versions: https://doi.org/10.5281/zenodo.23906909. Release v1.0 (Result 1): https://doi.org/10.5281/zenodo.23906910. Release v2.0 (Results 2 and 3): https://doi.org/10.5281/zenodo.23909578. Release v3.0 (the addendum to Result 2, and Results 4 and 5): https://doi.org/10.5281/zenodo.24791045. Release v3.1 (Result 6): https://doi.org/10.5281/zenodo.24814892. GitHub's "Cite this repository" button gives the same from `CITATION.cff`.
 
-Suggested form: Open Horizon Research Foundry (2026). *ohrf-results: pre-registered, verified tests of quantum compilers*, version 3.1, released 2026-12-04. Zenodo. https://doi.org/10.5281/zenodo.23906909
+Suggested form: Open Horizon Research Foundry (2026). *ohrf-results: pre-registered, verified tests of quantum compilers*, version 3.2, released 2026-12-08. Zenodo. https://doi.org/10.5281/zenodo.23906909
 
 ## References
 
 1. A. Xu, A. Molavi, S. Tannu, A. Albarghouthi. Optimizing Quantum Circuits, Fast and Slow. In *Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '25)*, pages 777–793, 2025. https://doi.org/10.1145/3669940.3707240
-2. L. Burgholzer, R. Wille. Advanced Equivalence Checking for Quantum Circuits. *IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems* 40(9):1810–1824, 2021. https://doi.org/10.1109/TCAD.2020.3032630. Software: `mqt.qcec` 3.10.2 and 3.11.0 on PyPI.
+2. L. Burgholzer, R. Wille. Advanced Equivalence Checking for Quantum Circuits. *IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems* 40(9):1810–1824, 2021. https://doi.org/10.1109/TCAD.2020.3032630. Software: `mqt.qcec` 3.10.2, 3.11.0 and 3.12.0 on PyPI.
 3. Yang, Raun, Tao, Gu. Equality Saturation for Quantum Circuit Optimization. *Proceedings of the ACM on Programming Languages (PACMPL)*, 2026. https://doi.org/10.1145/3808254
 4. The Quasar authors. Quasar artifact, Zenodo record 19055645. https://doi.org/10.5281/zenodo.19055645
 5. The Quasar authors. Quasar artifact, the version cited in [3], Zenodo record 19571754. https://doi.org/10.5281/zenodo.19571754
@@ -241,7 +279,9 @@ Suggested form: Open Horizon Research Foundry (2026). *ohrf-results: pre-registe
 12. Qiang, Gu. QSymb. *PACMPL* 10 (OOPSLA2), 2026. https://doi.org/10.1145/3839450
 13. Albarghouthi. Fast Quantum-Circuit Superoptimization (tzap). IACR ePrint 2026/2115. https://eprint.iacr.org/2026/2115
 14. Liu et al. POPQC. arXiv:2506.13720; SPAA 2025. https://arxiv.org/abs/2506.13720
-N. PhasePoly, source code, github.com/ruadapt/PhasePoly, commit `03c278fe522bd509e4a3c9ba814c0e09239a4279` (2026-08-09).
+15. Laabs. AlchemQ: Proof-Carrying Quantum Circuit Optimization with Per-Result Equivalence Certificates. arXiv:2609.19160, 2026. https://arxiv.org/abs/2609.19160
+16. PhasePoly, source code, github.com/ruadapt/PhasePoly, commit `03c278fe522bd509e4a3c9ba814c0e09239a4279` (2026-08-09).
+17. Munich Quantum Toolkit. QCEC issue 1134, "DD checkers accept off-diagonal deviations up to sqrt(trace_threshold), while phase deviations are held to trace_threshold", opened 2026-11-06, fixed by pull request 1135 in QCEC 3.12.0, 2026-11-08. https://github.com/munich-quantum-toolkit/qcec/issues/1134
 
 
 ## What you cannot check here
@@ -255,12 +295,15 @@ N. PhasePoly, source code, github.com/ruadapt/PhasePoly, commit `03c278fe522bd50
 - **The addendum's circuits are not here.** The generated cases and PyZX's outputs stay with the lab. The data holds case names, answers and numbers.
 - **Result 4's circuits and rule files are not here.** They are in the Zenodo archive named above, and its hash is in `data/quasar/source.json`. The version check also needs record 19571754. The checker reads the recorded counts of the rule check and the version check. It cannot re-compute them, or the archive's hash, without the archives. Without them, Result 4 cannot be re-run.
 - **Result 4's second method is not independent for 11 pairs** of 21 or more qubits, which includes csum_mux_9, one of the 8. The check is numerical: a single rotation of 1e-9 would not be seen. It holds for QCEC 3.11.0 and the configuration in the plan.
+- **QCEC 3.11.0 could pass a difference off the diagonal of up to about 1e-4** (issue 1134 [17], fixed in 3.12.0). For Result 4 this is measured after the release: the 9 TFIM pairs fail on 3.12.0, and the 10 pairs that rest on QCEC alone pass.
+- **Results 1 and 2 took "equivalent" from QCEC 3.10.2 and 3.11.0,** which have the same blind spot. We have not re-checked those verdicts on 3.12.0. The blind spot can only turn a difference into a pass, so the differences Result 2 found stand. Result 6 used 3.12.0.
 - **Result 6's arms ran once per circuit** (GUOQ twice, the second run after the result). Its container images are named by local image id, not by a registry digest; the files they were built from are in `code/qopt_qaoa/container/` and `code/qopt_p0/guoq/`.
 - **Deviations happened in every study.** Each record lists them.
 - **Nobody outside the lab has reviewed this yet.** Corrections are welcome through an issue; see Errata.
 - **Result 5's labels rest on our reading of each paper,** at the version and on the date in the table. A paper revised after that date may say something else. The table gives the section or position for each label, so you can re-read it.
-- **The second reading's own labels are not here.** The table records its effect: one label changed.
-- **"Public artifact checks every output" was examined for 6 of 40 papers only.** The other rows say "not examined", and that column is not counted.
+- **The 6-paper second reading's own labels are not here.** The table records its effect: one label changed. The random second reading's labels are in `data/survey/second-reading/`.
+- **Two rows are tzap papers by the same author** (rows 3 and 8: ePrint 2026/2115 and arXiv 2605.13929). They are separate papers, and both count. Counted as one tool, the share would be 27 of 39.
+- **"Public artifact checks every output" was examined for 6 of 40 papers only** (no code was found for one of them). The other rows say "not examined", and that column is not counted.
 
 ## Results about other people's work
 
@@ -276,6 +319,8 @@ The records and the pre-registrations are unchanged. Paths in the records that s
 - `data/qaoa/refusals.jsonl` (the record's 3,221 PC-guard refusals) and `data/qaoa/exploratory-observations.jsonl` (the 32 exploratory pass rows) are new in v3.0. The exploratory rows drop the same local file-path field as the other observations.
 - `code/spikes/__init__.py` is new in v3.0. It maps the code's `spikes.<module>` imports to `code/`, so the code imports as written. `code/requirements.txt` is new too, and lists the tool versions the records name.
 - Paths `docs/plans/<plan>.md` in the code and its tests are `preregistrations/<plan>.md` here. The code is left byte-identical to its tag.
+- To import the code, run from the release folder with `code` on the module path: `PYTHONPATH=code` (PowerShell: `$env:PYTHONPATH="code"`). From the release root, `import spikes` fails without it.
+- Result 6's `code/qopt_qaoa/p0g.py` reads two lab paths in `gate()` and `search_spec()`: `spikes/qopt_qaoa/search_config.json` and `docs/plans/P0g-small-qaoa-confirm.md`. Here they are `code/qopt_qaoa/search_config.json` and `preregistrations/P0g-small-qaoa-confirm.md`, so `p0g.py check` does not run from this layout and 1 of the 7 tests in `test_p0g.py` fails with `FileNotFoundError`. `check_results.py` does not use them.
 
 For Result 6:
 
@@ -292,6 +337,12 @@ For Result 4:
 - `rule_check/` and `version_check/` (scripts and READMEs in `code/quasar_output_audit/`, outputs in `data/quasar/`) were written on 2026-11-05, after the results, and are not part of the registered rule. They come from the lab's main branch at commit `877c66a`, not from a tag. Their READMEs say "Status: uncommitted", which was true when they were written.
 
 ## Errata
+
+**2026-12-08. Release v3.0: its tag and its Zenodo archive carry the wrong date.** v3.0 was released on 2026-12-03, but its tag `v3.0` and its archive (https://doi.org/10.5281/zenodo.24791045) give 2026-12-04 in two places: the README's citation line and the nine errata below. The text on the main branch was corrected the same day. A tag and an archive cannot be changed, so this note records the difference. No figure changes.
+
+**2026-12-08. Results 1, 2, 4 and 6, all code: the import note was incomplete.** The v3.0 erratum below says that with `code/spikes/__init__.py` "the import errors are gone". That holds only with `code` on the module path (`PYTHONPATH=code`). From the release root, `import spikes` still fails. Changes for publication now says so. No figure changes, and `check_results.py` never needed it.
+
+**2026-12-08. Release v3.1, References: two entries were wrong.** The text cites AlchemQ as [15] and PhasePoly as [16], but v3.1's list dropped AlchemQ and printed PhasePoly as "N.". Both are restored here. No figure changes.
 
 **2026-12-03. Results 1 and 2, all code: the published code does not import.** In v1.0 and v2.0, 70 files under `code/` import `spikes.<module>`, as in the lab's repository, but there is no `spikes` package here. No test or script runs as published (32 pytest collection errors in v2.0). v3.0 adds `code/spikes/__init__.py`, which maps `spikes` to `code/`. With it, the import errors are gone. The tests still need the tools the records name: numpy, qiskit, pytket, pyzx, psutil and networkx.
 
@@ -333,4 +384,4 @@ Support: the lab welcomes grants and sponsors. Support pays for compute and for 
 
 Code: Apache-2.0 (`LICENSE`). Data and reports: CC-BY-4.0 (`LICENSE-DATA`).
 
-**Who did the work.** The founder directed this work, is the operator of every AI member named here, and is responsible for every result. AI members in these results: Result 3 used two model families, `claude-opus-5-5` (Claude, run by the founder) and `gemini-4-argon` (Gemini, run by the founder); their routes and settings are in `preregistrations/P0d-model-triage.md`. Result 5's labels were made by `claude-opus-5-5` (2026-11-05 to 2026-11-27), run by the founder; `claude-sonnet-5-5` fetched the text of 28 papers and made the blind second reading. Results 1, 2 and 4 name no AI member in their records. The founder also used software tools including AI coding assistants to write and check scripts; they are tools, not members, and no published figure rests on their word: each can be recomputed with `check_results.py`.
+**Who did the work.** The founder directed this work, is the operator of every AI member named here, and is responsible for every result. AI members in these results: Result 3 used two model families, `claude-opus-5-5` (Claude, run by the founder) and `gemini-4-argon` (Gemini, run by the founder); their routes and settings are in `preregistrations/P0d-model-triage.md`. Result 5's labels were made by `claude-opus-5-5` (2026-11-05 to 2026-11-27), run by the founder; `claude-sonnet-5-5` fetched the text of 28 papers and made the blind second reading of 6. The random second reading of 10 was made by three `claude-sonnet-5-5` instances and one `gemini-4-hydrogen-high` instance, run by the founder. Results 1, 2, 4 and 6 name no AI member in their records. The founder also used software tools including AI coding assistants to write and check scripts; they are tools, not members, and no published figure rests on their word: each can be recomputed with `check_results.py`.

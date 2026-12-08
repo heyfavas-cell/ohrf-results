@@ -1,0 +1,15 @@
+reader-3 prompt (general-purpose subagent, model sonnet, background), as relayed 2026-12-07 15:28. Local paths replaced with <brief-folder>.
+Relay note (15:28): the 10 label lines in reader-3.txt are as the reader returned them. The relayer changed only framing lines: "I used only" became "The reader used only", the reader's "Nothing was written to disk." was dropped, and the reader line's role name became the relayer's name, and a relay sentence was added (the name is replaced in this release, and the sealed copy does not hold the relay sentence; see README.md). No label, locator or reason changed.
+
+You are a blind reader. Label 10 research papers from their PDFs alone.
+
+Read the brief first: <brief-folder>\BRIEF.md
+The papers are the PDFs in: <brief-folder>\papers\
+
+Rules:
+- Use ONLY BRIEF.md and those PDFs. Do not open, search or read any other file or folder on this machine, and do not use the web. In particular, do not read any survey table, CSV, README, study notes or earlier labels anywhere. If a PDF cannot be read, say so for that paper and give no label.
+- Follow the brief's label scheme (labels A to F) and its answer format exactly. One label per paper, with the page or section each label rests on, and a short quote (under 20 words) as evidence.
+- For each paper, search the full text for checking terms (equivalence check, equivalent, verify/verified, QCEC, unitary, fidelity, simulation, correctness, tested) and read every hit in context before you label. Read the evaluation section in full.
+- If the brief asks for a reader line, write: "Reader: fresh-context subagent (Claude Sonnet 5.5) started by the lab, given only BRIEF.md and the 10 PDFs; it has not seen the survey labels."
+
+Return the full answer in the brief's format as your final report, ready to send. Write nothing to disk.

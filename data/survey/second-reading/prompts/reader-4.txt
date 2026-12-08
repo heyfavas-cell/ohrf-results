@@ -1,0 +1,17 @@
+reader-4 prompt (fresh subagent, model gemini-4-hydrogen-high), as relayed 2026-12-07T11:27:01Z. Local folder paths replaced with <brief-folder>.
+
+You are performing a blind second reading of 10 survey papers strictly in a fresh, isolated context.
+
+1. Read ONLY this brief first:
+   `<brief-folder>/BRIEF.md`
+2. Do NOT read or inspect any other files, folders, transcripts, git history, or chat logs outside `<brief-folder>/`. Do NOT edit any files. Do NOT send messages with the lab's messaging tools (names removed) — return your final answer directly to your parent agent only.
+3. Record your start wall-clock time (`time.time()`) before reading the PDFs, and your end time when finished, so you can report exact minutes spent.
+4. Use `python -I` (with a sandbox setting that allows the brief folder, which is outside its workspace) and the installed `pypdf` package (and/or `read_file` on specific PDF pages if `pypdf` text extraction is unclear on a page) to inspect each of the 10 PDFs (`paper-01.pdf` through `paper-10.pdf`) in `papers/` following `BRIEF.md` ("How to read one paper"):
+   - Search every page of each PDF for: `equivalen`, `verif`, `QCEC`, `unitary`, `fidelity`, `correct`, `sound`, `check`, `test`.
+   - Read every hit in context, plus the start of the evaluation section and any artifact or limitations section.
+   - Label strictly what the PDF TEXT states about checking its FINAL output circuits (labels A–F from `BRIEF.md`). Do not guess what code might do.
+5. Output ONLY:
+   - Lines `1` through `10` in the exact format of `BRIEF.md`:
+     `<1-10> <A-F> <page or section> <one short reason>`
+     (If a paper fits two labels, put your primary pick first and note the second in the reason.)
+   - `time: <minutes spent, measured>`
