@@ -14,6 +14,8 @@ Result 4: re-applies the pre-registered outcome classes to the Quasar rows, reco
 Result 5: recounts the survey's Table 2 and its separate group from data/survey/papers.csv.
 Result 6: checks the P0g circuits against the seed and their hashes, recounts every graded output, re-applies the rule
 (C over G, P over C, P over G, per size) and recomputes the non-scoring GUOQ repeat.
+Post hoc (v3.3): recounts Result 4's QCEC 3.12.0 re-run of 21 pairs, Result 2's QCEC issue 1134 exposure check, and
+Result 5's post-freeze rows with their two-list estimates.
 Every file is checked against SHA256SUMS, and every file must be listed there.
 """
 import csv
@@ -226,6 +228,134 @@ def check_quasar():
     return bool(ok)
 
 
+NO_CHECK = ("per-step only", "by construction", "not stated")
+
+
+def chapman(a, b, both):
+    return round((a + 1) * (b + 1) / (both + 1) - 1)
+
+
+def check_posthoc():
+    """The checks run after a release (v3.3): Result 4's QCEC 3.12.0 re-run, Result 2's exposure check and Result 5's
+    post-freeze rows. Recorded answers only; nothing is re-run."""
+    ok = True
+    # Result 4: QCEC 3.12.0 on the 9 TFIM pairs, 2 TFIM controls and the 10 pairs that rest on QCEC alone.
+    base = "data/quasar/qcec312-rerun/"
+    lines = Path(base + "tfim_rerun.out").read_text(encoding="utf-8").splitlines()
+    table = [[c.strip() for c in l.strip("|").split("|")] for l in lines if l.startswith("| TFIM")]
+    repro = [l.split(": ", 1)[1].split() for l in lines if l.startswith("#1134 reproducer")]
+    alone = [l.split() for l in Path(base + "qcec_alone_rerun.out").read_text(encoding="utf-8").splitlines()[1:] if l.strip()]
+    same = (lines[0].startswith("qcec 3.12.0") and len(table) == 11
+            and [r[2] for r in table] == ["not_equivalent"] * 9 + ["equivalent"] * 2
+            and max(float(r[8]) for r in table[:9]) < 1e-8 and min(float(r[7]) for r in table[:9]) > 1e-8
+            and [r[2] for r in repro] == ["not_equivalent"] * 5 + ["equivalent"]
+            and len(alone) == 10 and len({(a[0], a[1]) for a in alone}) == 10 and all(a[2] in EQUIVALENT for a in alone))
+    ok &= verdict(same, f"Result 4, QCEC 3.12.0 re-run (post hoc): TFIM {sum(r[2] == 'not_equivalent' for r in table[:9])} of 9 not equivalent, "
+                        f"controls {sum(r[2] == 'equivalent' for r in table[9:])} of 2 equivalent, QCEC-alone pairs "
+                        f"{sum(a[2] in EQUIVALENT for a in alone)} of 10 equivalent; issue 1134 reproducer as fixed")
+
+    # Result 2: dense (6 to 10 qubits) and random-state (11 to 18) distances of the decided outputs, against 1e-8.
+    base = "data/audit/qcec312-exposure/"
+    dense, states = jsonl(base + "r2_dense.jsonl"), jsonl(base + "r2_states_11_18.jsonl")
+    calib, summary = jsonl(base + "r2_states_calib.jsonl"), json.load(open(base + "r2_classify.json", encoding="utf-8"))["summary"]
+    rows = [(r["key"], r["fro"]) for r in dense] + [(r["key"], r["est"]) for r in states]
+    keys = {k for k, _ in rows}
+    above = [(k, v) for k, v in rows if v > 1e-8]
+    tools = Counter(k.rsplit(":", 1)[1] for k, _ in above)
+    qiskit = sorted(v for k, v in above if k.endswith(":qiskit"))
+    other = max(v for k, v in above if not k.endswith(":qiskit"))
+    tol = {"qiskit": 1e-05, "tket-swaps": 1e-04, "tket-noswaps": 1e-04, "pyzx": 1e-09}
+    outside = [r["key"] for r in dense if r["op"] > 1e-9 and r["op"] > r["gates_in"] * tol[r["key"].rsplit(":", 1)[1]]]
+    by_key = {r["key"]: r["fro"] for r in dense}
+    calib_ok = all(r["key"] in by_key and (r["est"] > 1e-8) == (by_key[r["key"]] > 1e-8) for r in calib)
+    table = [[c.strip() for c in l.strip().strip("|").split("|")] for l in
+             Path(base + "r2_dropped_gates.out").read_text(encoding="utf-8").splitlines() if l.startswith("| boundary") or l.startswith("| random")]
+    drops = {t[0]: [float(a) for a in re.findall(r"cu1 ([0-9.e+-]+) x", t[2])] for t in table}
+    gates = {t[0]: re.findall(r"(\w+) [0-9.e+-]+ x\d+", t[2]) for t in table}
+    shape = sum(1 for t in table if drops[t[0]] and set(gates[t[0]]) == {"cu1"} and 1e-5 <= max(drops[t[0]]) <= 1e-4)
+    nodrop = [t[0] for t in table if t[2] == "none"]
+    near = sum(0.862e-8 < r["est"] <= 1.063e-8 for r in states)  # inside the calibrated est/fro range 0.862 to 1.063
+    same = (len(dense) == 1835 and len(states) == 1474 and len(keys) == len(rows) == 3309
+            and {r["n"] for r in dense} <= set(range(6, 11)) and {r["n"] for r in states} <= set(range(11, 19))
+            and summary["pairs"] - summary["measured"] == 530 and summary["measured"] == 3309
+            and len(above) == 84 and tools == {"qiskit": 77, "tket-swaps": 3, "tket-noswaps": 2, "pyzx": 2}
+            and round(max(v for _, v in above), 6) == 7.0e-05 and sum(v < 2e-6 for v in qiskit) == 1
+            and other <= 5e-6 and not outside and len(calib) == 218 and calib_ok
+            and sorted(t[0] for t in table) == sorted(k for k, v in above if k.endswith(":qiskit"))
+            and shape == 76 and nodrop == ["random:random:569:qiskit"] and near == 3)
+    ok &= verdict(same, f"Result 2, QCEC issue 1134 exposure (post hoc): {len(keys):,} measured, {len(above)} above 1e-8 "
+                        f"(Qiskit {tools['qiskit']}, tket {tools['tket-swaps'] + tools['tket-noswaps']}, PyZX {tools['pyzx']}), "
+                        f"largest {max(v for _, v in above):.1e}; outside the audit's rule up to 10 qubits: {len(outside)}; "
+                        f"calibration {sum(1 for _ in calib)} pairs on the same side; {shape} Qiskit outputs drop a cu1 of 1e-5 to 1e-4 "
+                        f"(r2_dropped_gates.out), 1 drops none; {near} state estimates within the calibrated error of 1e-8")
+
+    # Result 5: the post-freeze rows. Main corpus papers found in the citation frame by id, plus row 11 by title.
+    with open("data/survey/papers.csv", encoding="utf-8", newline="") as f:
+        papers = list(csv.DictReader(f))
+    with open("data/survey/post-freeze/rows.csv", encoding="utf-8", newline="") as f:
+        late = list(csv.DictReader(f))
+    frame = json.load(open("data/survey/post-freeze/frame-quartz-voqc.json", encoding="utf-8"))
+    blob = [json.dumps([w.get("doi"), w.get("ids"), [(l or {}).get("landing_page_url") for l in w.get("locations") or []]]).lower()
+            for w in frame]
+    main = [r for r in papers if r["stratum"] == "main"]
+    found = {r["row"] for r in main if any(re.sub(r"v\d+$", "", r["id"].lower().split(":", 1)[-1]) in b for b in blob)}
+    found |= {"11"} if any("lazy resynthesis" in (w["display_name"] or "").lower() for w in frame) else set()
+    ids = {w["id"].rsplit("/", 1)[-1] for w in frame}
+    framed = [r for r in late if r["list"].startswith("frame")]
+    missed = [r for r in late if r["list"].endswith("missed three")]
+    corpus_no = sum(r["label"] in NO_CHECK for r in main)
+    no43 = corpus_no + sum(r["label"] in NO_CHECK for r in missed)
+    quarl = [r for r in missed if r["id"] == "arXiv:2307.10120"]
+    no42 = no43 - sum(r["label"] in NO_CHECK for r in quarl)
+    read = [r for r in framed if r["status"] == "read"]
+    no8 = sum(r["label"] in NO_CHECK for r in read)
+    exact8 = sum(r["label"] == "all (exact)" for r in read)
+    high = no8 + sum(r["borderline_reading"] in NO_CHECK and r["label"] not in NO_CHECK for r in read)
+    low = no8 - sum(r["borderline_reading"].startswith("all") and r["label"] in NO_CHECK for r in read)
+    early = sum(re.fullmatch(r"arXiv:(\d{2})\d{2}\.\d+", r["id"]) is not None and int(r["id"][6:8]) < 24 for r in framed)
+    both = len(found)
+    clear = len(framed) + both
+    with open("data/survey/post-freeze/screened.csv", encoding="utf-8", newline="") as f:
+        screened = list(csv.DictReader(f))
+    borderline = sum(r["screen"] == "borderline" for r in screened)
+    by_id = {i for i, b in enumerate(blob) if any(k and k in b for k in
+             (re.sub(r"v\d+$", "", r["id"].lower().split(":", 1)[-1]) for r in papers))}
+    order_ = sorted((i for i in range(len(frame)) if i not in by_id), key=lambda i: frame[i]["publication_date"])
+    index = {frame[i]["id"].rsplit("/", 1)[-1]: j for j, i in enumerate(order_)}
+    index_ok = (len(order_) == 200 and all(index.get(r["openalex"]) == int(r["frame_index"]) for r in framed + screened)
+                and len({r["openalex"] for r in framed + screened}) == len(framed) + len(screened))
+    est = (chapman(len(main), clear, both), chapman(len(main), clear - early, both), chapman(len(main), clear + borderline, both))
+    order = sorted((int(r["draw_position"]), r["status"]) for r in framed if r["draw_position"])
+    # The reading order: random.Random(20261207).sample over the pool at the draw, the clear works other than Quarl
+    # plus frame index 30, which screening later moved to borderline (data/survey/post-freeze/draw.py).
+    pool = sorted([int(r["frame_index"]) for r in framed if r["id"] != "arXiv:2307.10120"] + [30])
+    drawn = [int(r["frame_index"]) for r in sorted((r for r in framed if r["draw_position"]), key=lambda r: int(r["draw_position"]))]
+    redraw = random.Random(20261207).sample(pool, len(pool))
+    draw_ok = (len(pool) == 20 and redraw[:len(drawn)] == drawn and redraw.index(30) >= len(drawn)
+               and any(r["frame_index"] == "30" and r["screen"] == "borderline" for r in screened))
+    same = (len(frame) == 219 and all(2024 <= int(w["publication_date"][:4]) <= 2026 for w in frame)
+            and sorted(found, key=int) == ["1", "2", "4", "5", "6", "7", "8", "9", "11", "15", "16", "20", "24", "35", "36", "40"]
+            and len(late) == 22 and len(framed) == 20 and len(missed) == 3 and all(r["openalex"] in ids for r in framed)
+            and (no43, len(main) + len(missed), no42) == (29, 43, 28)
+            and len(read) == 8 and (no8, exact8, low, high) == (4, 0, 3, 5)
+            and [p for p, _ in order] == list(range(1, 13)) and sum(s != "read" for _, s in order) == 4
+            and early == 4 and est == (88, 79, 120) and borderline == 13 and index_ok and draw_ok)
+    ok &= verdict(same, f"Result 5, post-freeze rows: with the three misses {no43} of {len(main) + len(missed)} state no check "
+                        f"({no42} of 42 without Quarl); frame of {len(frame)} holds {both} corpus papers and {len(framed)} more; "
+                        f"{len(read)} read, {no8} no check ({low} to {high}), {exact8} exact; {borderline} borderline in screened.csv; "
+                        f"two-list estimates {est[0]}, {est[1]}, {est[2]}; frame_index reproduced for {len(framed) + len(screened)} works: {index_ok}; "
+                        f"draw order regenerated from seed 20261207 ({len(drawn)} drawn, index 30 at {redraw.index(30) + 1}): {draw_ok}")
+
+    # Result 5: the Wilson score interval for the cross-family reader's 9 of 10 (data/survey/second-reading/comparison.txt).
+    line = next(l for l in Path("data/survey/second-reading/comparison.txt").read_text(encoding="utf-8").splitlines() if l.startswith("reader-4:"))
+    k, n = (int(x) for x in re.match(r"reader-4: (\d+) of (\d+) agree", line).groups())
+    z = 1.959963984540054
+    centre, half = (k / n + z * z / (2 * n)) / (1 + z * z / n), z * math.sqrt(k / n * (1 - k / n) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    ok &= verdict((k, n, round(centre - half, 2), round(centre + half, 2)) == (9, 10, 0.60, 0.98),
+                  f"Result 5, random second reading: reader 4 agreed on {k} of {n}, 95% Wilson score interval {centre - half:.1%} to {centre + half:.1%}")
+    return bool(ok)
+
+
 P0G_EXPECTED = {"C over G": (0.944474, 0.91121, 0.977776), "P over C": (1.086734, 1.036455, 1.141897),
                 "P over G": (1.026392, 1.002787, 1.054187), "size 5": (0.883927, 0.831417, 0.93949),
                 "size 6": (0.961902, 0.917779, 1.004289), "size 7": (0.990882, 0.955361, 1.034333),
@@ -411,6 +541,7 @@ def main():
     ok &= check_pyzx()
     ok &= check_quasar()
     ok &= check_p0g()
+    ok &= check_posthoc()
 
     sums = [line.split("  ", 1) for line in Path("SHA256SUMS").read_text(encoding="utf-8").splitlines()]
     wrong = [n for h, n in sums if not Path(n).is_file() or hashlib.sha256(Path(n).read_bytes()).hexdigest() != h]

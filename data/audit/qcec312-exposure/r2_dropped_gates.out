@@ -1,0 +1,79 @@
+| key | distance | dropped from the input (gate angle x count) |
+|---|---|---|
+| boundary:qaoa-6:135:qiskit | 2.4e-05 | cu1 9.6e-05 x1, cu1 1e-12 x1 |
+| boundary:qaoa-6:375:qiskit | 2.5e-05 | cu1 0.0001 x1, cu1 1e-09 x1 |
+| boundary:qaoa-6:535:qiskit | 2.5e-05 | cu1 0.0001 x1 |
+| boundary:qaoa-6:575:qiskit | 2.4e-05 | cu1 9.6e-05 x1, cu1 1e-12 x1 |
+| boundary:qft-10:136:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-12 x1 |
+| boundary:qft-10:16:qiskit | 4.85e-05 | cu1 0.0001 x1, cu1 9.6e-05 x3, cu1 1e-09 x2, cu1 1e-12 x1 |
+| boundary:qft-10:176:qiskit | 4.28e-05 | cu1 0.0001 x2, cu1 9.6e-05 x1, cu1 1e-05 x1, cu1 1e-12 x1 |
+| boundary:qft-10:216:qiskit | 3.41e-05 | cu1 9.6e-05 x2, cu1 1e-05 x2, cu1 1e-12 x1 |
+| boundary:qft-10:256:qiskit | 3.4e-05 | cu1 9.6e-05 x2, cu1 1e-05 x1, cu1 1e-12 x1 |
+| boundary:qft-10:296:qiskit | 4.27e-05 | cu1 0.0001 x2, cu1 9.6e-05 x1, cu1 1e-09 x1, cu1 1e-12 x1 |
+| boundary:qft-10:376:qiskit | 4.34e-05 | cu1 0.0001 x3, cu1 1e-05 x1, cu1 1e-12 x1 |
+| boundary:qft-10:416:qiskit | 4.81e-05 | cu1 9.6e-05 x4, cu1 1e-05 x1, cu1 1e-09 x1 |
+| boundary:qft-10:456:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-05 x1, cu1 1e-09 x1, cu1 1e-12 x1 |
+| boundary:qft-10:496:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-12 x1 |
+| boundary:qft-10:536:qiskit | 3.56e-05 | cu1 0.0001 x2, cu1 1e-05 x3, cu1 1e-09 x2 |
+| boundary:qft-10:56:qiskit | 2.41e-05 | cu1 9.6e-05 x1, cu1 1e-05 x1, cu1 1e-12 x3 |
+| boundary:qft-10:576:qiskit | 3.54e-05 | cu1 0.0001 x2, cu1 1e-09 x1, cu1 1e-12 x2 |
+| boundary:qft-10:616:qiskit | 3.39e-05 | cu1 9.6e-05 x2, cu1 1e-09 x1, cu1 1e-12 x1 |
+| boundary:qft-10:656:qiskit | 2.41e-05 | cu1 9.6e-05 x1, cu1 1e-05 x1, cu1 1e-09 x1 |
+| boundary:qft-10:696:qiskit | 5e-05 | cu1 0.0001 x4, cu1 1e-09 x1, cu1 1e-12 x1 |
+| boundary:qft-10:96:qiskit | 5.5e-05 | cu1 0.0001 x3, cu1 9.6e-05 x2, cu1 1e-12 x2 |
+| boundary:qft-14:137:qiskit | 3.5e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-05 x3, cu1 1e-12 x2 |
+| boundary:qft-14:217:qiskit | 5.51e-05 | cu1 0.0001 x3, cu1 9.6e-05 x2, cu1 1e-05 x3, cu1 1e-09 x1, cu1 1e-12 x2 |
+| boundary:qft-14:257:qiskit | 4.31e-05 | cu1 0.0001 x3, cu1 1e-05 x2, cu1 1e-09 x1, cu1 1e-12 x3 |
+| boundary:qft-14:297:qiskit | 4.92e-05 | cu1 0.0001 x2, cu1 9.6e-05 x2, cu1 1e-05 x1, cu1 1e-09 x1, cu1 1e-12 x2 |
+| boundary:qft-14:337:qiskit | 4.24e-05 | cu1 0.0001 x1, cu1 9.6e-05 x2, cu1 1e-05 x4, cu1 1e-09 x4, cu1 1e-12 x1 |
+| boundary:qft-14:377:qiskit | 6.97e-05 | cu1 0.0001 x5, cu1 9.6e-05 x3, cu1 1e-05 x1, cu1 1e-09 x1, cu1 1e-12 x1 |
+| boundary:qft-14:417:qiskit | 3.4e-05 | cu1 9.6e-05 x2, cu1 1e-05 x1, cu1 1e-12 x1 |
+| boundary:qft-14:497:qiskit | 4.86e-05 | cu1 0.0001 x1, cu1 9.6e-05 x3, cu1 1e-05 x1, cu1 1e-09 x2 |
+| boundary:qft-14:537:qiskit | 3.49e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-05 x2, cu1 1e-09 x5, cu1 1e-12 x1 |
+| boundary:qft-14:577:qiskit | 4.96e-05 | cu1 0.0001 x3, cu1 9.6e-05 x1, cu1 1e-05 x2, cu1 1e-09 x5, cu1 1e-12 x2 |
+| boundary:qft-14:57:qiskit | 4.26e-05 | cu1 0.0001 x2, cu1 9.6e-05 x1, cu1 1e-09 x4, cu1 1e-12 x1 |
+| boundary:qft-14:617:qiskit | 6.04e-05 | cu1 0.0001 x4, cu1 9.6e-05 x2, cu1 1e-09 x3, cu1 1e-12 x1 |
+| boundary:qft-14:657:qiskit | 2.4e-05 | cu1 9.6e-05 x1, cu1 1e-09 x1, cu1 1e-12 x4 |
+| boundary:qft-14:697:qiskit | 5.43e-05 | cu1 0.0001 x1, cu1 9.6e-05 x4, cu1 1e-12 x1 |
+| boundary:qft-14:97:qiskit | 3.49e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-05 x4, cu1 1e-09 x2, cu1 1e-12 x1 |
+| boundary:qft-6:100:qiskit | 2.5e-05 | cu1 0.0001 x1, cu1 1e-12 x1 |
+| boundary:qft-6:140:qiskit | 2.51e-05 | cu1 0.0001 x1, cu1 1e-05 x1, cu1 1e-12 x2 |
+| boundary:qft-6:220:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-09 x1 |
+| boundary:qft-6:420:qiskit | 3.54e-05 | cu1 0.0001 x2, cu1 1e-09 x1, cu1 1e-12 x1 |
+| boundary:qft-6:460:qiskit | 2.5e-06 | cu1 1e-05 x1 |
+| boundary:qft-6:540:qiskit | 2.5e-05 | cu1 0.0001 x1, cu1 1e-09 x1 |
+| boundary:qft-6:580:qiskit | 3.39e-05 | cu1 9.6e-05 x2, cu1 1e-09 x1 |
+| boundary:qft-6:60:qiskit | 2.51e-05 | cu1 0.0001 x1, cu1 1e-05 x1 |
+| boundary:qft-6:660:qiskit | 2.41e-05 | cu1 9.6e-05 x1, cu1 1e-05 x1 |
+| boundary:qft-6:700:qiskit | 2.5e-06 | cu1 1e-05 x1 |
+| boundary:qpeexact-10:106:qiskit | 2.5e-06 | cu1 1e-05 x1, cu1 1e-09 x1, cu1 1e-12 x3 |
+| boundary:qpeexact-10:146:qiskit | 3.4e-05 | cu1 9.6e-05 x2, cu1 1e-05 x1, cu1 1e-09 x1 |
+| boundary:qpeexact-10:226:qiskit | 3.54e-05 | cu1 0.0001 x2, cu1 1e-09 x2, cu1 1e-12 x3 |
+| boundary:qpeexact-10:266:qiskit | 3.54e-05 | cu1 0.0001 x2 |
+| boundary:qpeexact-10:26:qiskit | 3.54e-05 | cu1 0.0001 x2 |
+| boundary:qpeexact-10:306:qiskit | 2.5e-05 | cu1 0.0001 x1 |
+| boundary:qpeexact-10:346:qiskit | 3.54e-06 | cu1 1e-05 x2, cu1 1e-12 x1 |
+| boundary:qpeexact-10:386:qiskit | 3.4e-05 | cu1 9.6e-05 x2, cu1 1e-05 x1 |
+| boundary:qpeexact-10:426:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-05 x1 |
+| boundary:qpeexact-10:466:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-05 x1, cu1 1e-09 x1 |
+| boundary:qpeexact-10:506:qiskit | 4.17e-05 | cu1 9.6e-05 x3, cu1 1e-05 x2, cu1 1e-12 x2 |
+| boundary:qpeexact-10:546:qiskit | 4.9e-05 | cu1 0.0001 x2, cu1 9.6e-05 x2, cu1 1e-09 x2, cu1 1e-12 x1 |
+| boundary:qpeexact-10:586:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-05 x1, cu1 1e-09 x1 |
+| boundary:qpeexact-10:626:qiskit | 2.5e-05 | cu1 0.0001 x1, cu1 1e-12 x1 |
+| boundary:qpeexact-10:666:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-09 x1, cu1 1e-12 x1 |
+| boundary:qpeexact-10:66:qiskit | 4.22e-05 | cu1 0.0001 x1, cu1 9.6e-05 x2 |
+| boundary:qpeexact-10:706:qiskit | 2.52e-05 | cu1 0.0001 x1, cu1 1e-05 x2, cu1 1e-09 x1, cu1 1e-12 x2 |
+| boundary:qpeexact-14:627:qiskit | 3.54e-05 | cu1 0.0001 x2, cu1 1e-09 x4, cu1 1e-12 x4 |
+| boundary:qpeexact-14:707:qiskit | 4.15e-05 | cu1 9.6e-05 x3, cu1 1e-09 x2 |
+| boundary:qpeexact-6:190:qiskit | 3.39e-05 | cu1 9.6e-05 x2 |
+| boundary:qpeexact-6:230:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1 |
+| boundary:qpeexact-6:270:qiskit | 2.5e-05 | cu1 0.0001 x1 |
+| boundary:qpeexact-6:30:qiskit | 2.41e-05 | cu1 9.6e-05 x1, cu1 1e-05 x1, cu1 1e-12 x1 |
+| boundary:qpeexact-6:310:qiskit | 2.4e-05 | cu1 9.6e-05 x1 |
+| boundary:qpeexact-6:350:qiskit | 3.54e-06 | cu1 1e-05 x1, cu1 1e-09 x2 |
+| boundary:qpeexact-6:390:qiskit | 2.5e-05 | cu1 0.0001 x1 |
+| boundary:qpeexact-6:470:qiskit | 2.4e-05 | cu1 9.6e-05 x1, cu1 1e-09 x1, cu1 1e-12 x1 |
+| boundary:qpeexact-6:590:qiskit | 2.5e-06 | cu1 1e-05 x1 |
+| boundary:qpeexact-6:710:qiskit | 2.4e-05 | cu1 9.6e-05 x1 |
+| boundary:qpeexact-6:750:qiskit | 3.47e-05 | cu1 0.0001 x1, cu1 9.6e-05 x1, cu1 1e-05 x1, cu1 1e-12 x1 |
+| random:random:569:qiskit | 7.24e-07 | none |

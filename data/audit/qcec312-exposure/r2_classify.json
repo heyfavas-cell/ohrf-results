@@ -1,0 +1,5373 @@
+{
+ "summary": {
+  "pairs": 3839,
+  "measured": 3309,
+  "missing": 530,
+  "table": {
+   "11-14 pyzx": {
+    "n": 87,
+    "above_1e-12": 56,
+    "above_1e-9": 46,
+    "flip_312": 0
+   },
+   "11-14 qiskit": {
+    "n": 195,
+    "above_1e-12": 57,
+    "above_1e-9": 25,
+    "flip_312": 18
+   },
+   "11-14 tket-noswaps": {
+    "n": 221,
+    "above_1e-12": 34,
+    "above_1e-9": 1,
+    "flip_312": 1
+   },
+   "11-14 tket-swaps": {
+    "n": 220,
+    "above_1e-12": 34,
+    "above_1e-9": 1,
+    "flip_312": 1
+   },
+   "15-18 pyzx": {
+    "n": 78,
+    "above_1e-12": 43,
+    "above_1e-9": 40,
+    "flip_312": 0
+   },
+   "15-18 qiskit": {
+    "n": 203,
+    "above_1e-12": 39,
+    "above_1e-9": 9,
+    "flip_312": 0
+   },
+   "15-18 tket-noswaps": {
+    "n": 231,
+    "above_1e-12": 28,
+    "above_1e-9": 1,
+    "flip_312": 1
+   },
+   "15-18 tket-swaps": {
+    "n": 239,
+    "above_1e-12": 32,
+    "above_1e-9": 3,
+    "flip_312": 2
+   },
+   "6-10 pyzx": {
+    "n": 347,
+    "above_1e-12": 276,
+    "above_1e-9": 52,
+    "flip_312": 2,
+    "rule_within_tolerance": 52
+   },
+   "6-10 qiskit": {
+    "n": 476,
+    "above_1e-12": 153,
+    "above_1e-9": 63,
+    "flip_312": 59,
+    "rule_within_tolerance": 63
+   },
+   "6-10 tket-noswaps": {
+    "n": 508,
+    "above_1e-12": 88,
+    "above_1e-9": 1,
+    "flip_312": 0,
+    "rule_within_tolerance": 1
+   },
+   "6-10 tket-swaps": {
+    "n": 504,
+    "above_1e-12": 89,
+    "above_1e-9": 2,
+    "flip_312": 0,
+    "rule_within_tolerance": 2
+   }
+  }
+ },
+ "above_1e-9": [
+  {
+   "key": "boundary:qft-14:377:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 6.973815157777528e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:617:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 6.043024377595257e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:217:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 5.513651455660683e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:96:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 5.50181787964524e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 0.00010835534035331503,
+   "offd": 4.1824964971320235e-05,
+   "diag": 2.1135023212898076e-09,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:697:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 5.42521232399296e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    9.6e-05,
+    0.0001,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:696:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 4.9999999990714204e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 8.535639668672261e-05,
+   "offd": 2.5000749975440123e-05,
+   "diag": 1.2747247359211819e-09,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:577:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 4.955594425946767e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:297:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 4.920146939569575e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-10:546:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 4.901020301347654e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 8.35985103792728e-05,
+   "offd": 4.899999995067703e-05,
+   "diag": 1.8691786623721784e-09,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:497:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 4.857489205234989e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:16:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 4.850773133516753e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 8.102717469859792e-05,
+   "offd": 4.52697067926613e-05,
+   "diag": 1.8456146443828301e-09,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:416:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 4.806506006783628e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 8.444222902969009e-05,
+   "offd": 2.2066460128226396e-05,
+   "diag": 1.181893024693528e-09,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:376:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 4.337337892428501e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 7.750000023384659e-05,
+   "offd": 3.712306373202529e-05,
+   "diag": 1.6906272123057134e-09,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:257:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 4.3138861334192426e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:176:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 4.280478944692404e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 7.650000078980845e-05,
+   "offd": 3.4649185430891514e-05,
+   "diag": 1.5786265827888219e-09,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:296:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 4.273172123524095e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 7.306015602719565e-05,
+   "offd": 2.499999998402406e-05,
+   "diag": 9.466943000967567e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:57:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 4.2632358399947986e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:337:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 4.2433378851150184e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-10:66:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 4.2154477810200466e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.7234915259828526e-05,
+   "offd": 2.499999998323472e-05,
+   "diag": 8.885011615336215e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:506:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 4.171930008367066e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 6.294136676201592e-05,
+   "offd": 2.8999999979346616e-05,
+   "diag": 9.965058778149734e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:707:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 4.14824609164856e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:536:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 3.561951712689451e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.208209392316307e-05,
+   "offd": 1.8980316473848797e-05,
+   "diag": 8.577196003268184e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:627:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 3.5362039443387146e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-10:226:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.535533906006826e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.000106025517748e-05,
+   "offd": 2.5000499990497973e-05,
+   "diag": 6.250132692521514e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:420:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 3.5355339059152305e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.000099974472121e-05,
+   "offd": 1.7677669875836008e-05,
+   "diag": 6.732390819776525e-10,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:576:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 3.535533905829953e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 3.535608789830856e-05,
+   "offd": 1.6332363695715158e-05,
+   "diag": 6.733437334242573e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:26:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.535533905652883e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.00002499959478e-05,
+   "offd": 2.500024998993323e-05,
+   "diag": 6.250069350955409e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:266:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.535533905652302e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.990469647109363e-05,
+   "offd": 2.4999999989918053e-05,
+   "diag": 6.25000717847076e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:137:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 3.501799801541963e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:537:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 3.491765471391618e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:97:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 3.4917329921066843e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:456:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 3.474550330900085e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.1500624196592944e-05,
+   "offd": 2.5000249990697544e-05,
+   "diag": 6.534605504997182e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:466:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.4745503308973614e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.150158359871354e-05,
+   "offd": 2.499999999086786e-05,
+   "diag": 6.533486639564496e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:586:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.4745503306295146e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.1500750008261556e-05,
+   "offd": 2.4999999990705485e-05,
+   "diag": 6.533479611426832e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:426:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.474550330536522e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.9125439045371214e-05,
+   "offd": 2.6499999988375944e-05,
+   "diag": 6.636245997171528e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:750:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 3.474550330268393e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [],
+   "op": 3.685552203256113e-05,
+   "offd": 2.7499999988442277e-05,
+   "diag": 6.661255350056935e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:666:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.465544690337401e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.900124810591252e-05,
+   "offd": 2.5000249990695026e-05,
+   "diag": 6.505640447393221e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:220:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 3.465544690253234e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.9000749996958e-05,
+   "offd": 2.4999999990670496e-05,
+   "diag": 6.504618310580145e-10,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:136:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 3.46554468997722e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 3.465569765112084e-05,
+   "offd": 2.4000000491281048e-05,
+   "diag": 6.005021441830845e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:230:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 3.465544689977122e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 3.465562724806141e-05,
+   "offd": 2.4999999990789517e-05,
+   "diag": 6.005006492060614e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:496:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 3.4655446898875334e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.9000000746529424e-05,
+   "offd": 2.400000049124405e-05,
+   "diag": 6.005025885852628e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:216:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 3.412477106090141e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.0627424979702005e-05,
+   "offd": 2.171932042894223e-05,
+   "diag": 5.885007457823428e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:146:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.40330721508443e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.026185552141428e-05,
+   "offd": 2.3999999991707338e-05,
+   "diag": 6.307838669550875e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:386:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.403307214992791e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.0500500009351713e-05,
+   "offd": 4.8000249981541456e-05,
+   "diag": 1.1551373191314805e-09,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:256:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 3.4033072148063014e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.809396356455238e-05,
+   "offd": 1.6970562743618602e-05,
+   "diag": 5.791269119942735e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:417:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 3.395036356435616e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:616:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 3.394112550014518e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.8001559262255365e-05,
+   "offd": 2.39999999918299e-05,
+   "diag": 6.280258761323926e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:580:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 3.394112549646977e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [],
+   "op": 3.394187549437907e-05,
+   "offd": 2.399999999157051e-05,
+   "diag": 6.279153814739269e-10,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:190:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 3.3941125494630224e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.800024999657775e-05,
+   "offd": 4.799999998245933e-05,
+   "diag": 1.152000494997242e-09,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:706:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 2.5248762350113056e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.9321605726207337e-05,
+   "offd": 2.7500000497071975e-05,
+   "diag": 4.561817473695971e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:140:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 2.5124689052122867e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [],
+   "op": 2.7500001205859554e-05,
+   "offd": 2.5000000497212824e-05,
+   "diag": 3.1562647708475197e-10,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:60:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 2.512468905206444e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.682607589045764e-05,
+   "offd": 2.4999999998246396e-05,
+   "diag": 3.156266359392869e-10,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:375:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 2.500018105515198e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.500061261199061e-05,
+   "offd": 2.207749449673286e-05,
+   "diag": 2.922755520719309e-06,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:535:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 2.5000000009332254e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.5000965793620125e-05,
+   "offd": 1.667334500234059e-05,
+   "diag": 4.979524755363066e-06,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:540:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 2.5000000004329417e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.500048097465133e-05,
+   "offd": 2.4999999998032303e-05,
+   "diag": 4.0019600429856383e-10,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:306:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 2.500000000184235e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.500050000130889e-05,
+   "offd": 2.4999999997789465e-05,
+   "diag": 3.125012471021555e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:100:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 2.5000000000608608e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.500025074930899e-05,
+   "offd": 2.5000132841327766e-05,
+   "diag": 3.1250778604716216e-10,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:270:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 2.500000000059609e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.5000250000746356e-05,
+   "offd": 2.500024999743561e-05,
+   "diag": 3.1250657617244315e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:626:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 2.5000000000594523e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.5000000751901177e-05,
+   "offd": 2.499999999751586e-05,
+   "diag": 3.1250075141943763e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:390:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 2.499999999934311e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    0.0001
+   ],
+   "offsets": [],
+   "op": 2.5000000001157685e-05,
+   "offd": 2.4999999997813027e-05,
+   "diag": 3.125003589232822e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:56:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 2.4129857029894557e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.650052495487029e-05,
+   "offd": 1.5678919234113427e-05,
+   "diag": 2.911330030861401e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:656:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 2.4129857029893246e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.6501040569480436e-05,
+   "offd": 1.731195928509144e-05,
+   "diag": 4.3103349892691957e-10,
+   "tol_line": 0.00055,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:660:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 2.4129857025995136e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.6500499998348406e-05,
+   "offd": 2.6372892844811045e-05,
+   "diag": 3.5113867369318986e-10,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:30:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 2.412985702343505e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [],
+   "op": 2.6500000249841892e-05,
+   "offd": 2.3999999997972648e-05,
+   "diag": 2.9112561521962763e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:575:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 2.400000001799878e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.400114731590124e-05,
+   "offd": 2.069760261246805e-05,
+   "diag": 5.823600636115246e-07,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:135:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 2.4000000011148794e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.4000788443331677e-05,
+   "offd": 2.4000000061911526e-05,
+   "diag": 2.8800657630275184e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:470:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 2.4000000005944708e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.4000809268070702e-05,
+   "offd": 2.4000249997796814e-05,
+   "diag": 3.812112172459843e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:310:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 2.4000000001962996e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.4000500000169164e-05,
+   "offd": 2.400024999810701e-05,
+   "diag": 2.8800628548710755e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:710:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 2.3999999999429443e-05,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.4000000000218874e-05,
+   "offd": 2.399999999787625e-05,
+   "diag": 2.880006233496814e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:657:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 2.3999433213103525e-05,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-18:703:tket-noswaps",
+   "tool": "tket-noswaps",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 4.999999378129857e-06,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-18:703:tket-swaps",
+   "tool": "tket-swaps",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 4.999999378129857e-06,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-6:350:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 3.5355339590701008e-06,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05
+   ],
+   "offsets": [],
+   "op": 5.001000024964547e-06,
+   "offd": 5.000000006746308e-06,
+   "diag": 5.001466122333141e-10,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:346:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 3.535533914773439e-06,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.000250751560502e-06,
+   "offd": 2.5002499999533326e-06,
+   "diag": 6.255565796008069e-12,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:106:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 2.5000000375048386e-06,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.500684335314183e-06,
+   "offd": 2.5000000005018054e-06,
+   "diag": 2.5026991488584875e-10,
+   "tol_line": 0.0006000000000000001,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-6:590:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qpeexact-6",
+   "value": 2.5000000249768245e-06,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.5002500134164334e-06,
+   "offd": 2.5000000002003586e-06,
+   "diag": 3.1250557699705484e-12,
+   "tol_line": 0.00023,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:700:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 2.5000000125089167e-06,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.500250000784749e-06,
+   "offd": 1.2259816003223671e-06,
+   "diag": 3.125832946970555e-12,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-6:460:qiskit",
+   "tool": "qiskit",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qft-6",
+   "value": 2.4999999999903114e-06,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.500000001259689e-06,
+   "offd": 1.5126900016293078e-06,
+   "diag": 3.1260549714141927e-12,
+   "tol_line": 0.00021,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "random:random:569:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "random",
+   "family": "random",
+   "value": 7.24437096144335e-07,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [],
+   "offsets": []
+  },
+  {
+   "key": "random:random:602:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "random",
+   "family": "random",
+   "value": 1.5417556299246325e-08,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [],
+   "offsets": [],
+   "op": 2.2387030762709686e-08,
+   "offd": 4.848320829570712e-09,
+   "diag": 4.354615223904759e-09,
+   "tol_line": 3.16e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "random:random:289:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "random",
+   "family": "random",
+   "value": 1.1418938726885087e-08,
+   "method": "dense",
+   "flip_312": true,
+   "tiny": [],
+   "offsets": [],
+   "op": 1.1807041593293646e-08,
+   "offd": 4.086519174237575e-09,
+   "diag": 3.3064368874452692e-09,
+   "tol_line": 5.39e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:wstate-18:478:tket-swaps",
+   "tool": "tket-swaps",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "wstate-18",
+   "value": 1.0592799905268699e-08,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-09,
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:337:tket-swaps",
+   "tool": "tket-swaps",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.0306084809191745e-08,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:337:tket-noswaps",
+   "tool": "tket-noswaps",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.0306084809191745e-08,
+   "method": "states",
+   "flip_312": true,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:wstate-10:236:tket-noswaps",
+   "tool": "tket-noswaps",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "wstate-10",
+   "value": 4.029147959012541e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.029854308072533e-09,
+   "offd": 3.998003614124319e-09,
+   "diag": 6.795460647369319e-16,
+   "tol_line": 0.0037,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:wstate-10:236:tket-swaps",
+   "tool": "tket-swaps",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "wstate-10",
+   "value": 4.0291479548055215e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.029854611771114e-09,
+   "offd": 3.9980035979417976e-09,
+   "diag": 9.090860692157437e-16,
+   "tol_line": 0.0037,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-14:132:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 3.722661804489568e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:wstate-6:520:tket-swaps",
+   "tool": "tket-swaps",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "wstate-6",
+   "value": 3.4904582332733557e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 3.490478495417529e-09,
+   "offd": 3.4544607156744765e-09,
+   "diag": 1.4305520972148516e-15,
+   "tol_line": 0.0021000000000000003,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-10:571:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 3.3813146086052356e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 8.546439197086146e-09,
+   "offd": 2.6017546398092005e-09,
+   "diag": 1.0552433792707842e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-18:213:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qaoa-18",
+   "value": 3.3591827516968254e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-14:612:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 3.3585884698045555e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-18:133:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qaoa-18",
+   "value": 3.316037855028023e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-14:732:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 3.075824938120506e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-14:172:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 3.0473255794412302e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-14:252:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 2.9395139554960282e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-14:572:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 2.869194920605652e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-14:372:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 2.820857240666424e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-10:211:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 2.629541982248425e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 6.637053856218139e-09,
+   "offd": 2.019216388505653e-09,
+   "diag": 5.327268132589785e-11,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-14:92:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 2.580975061461807e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-10:11:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 2.3957855989046655e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.968969002777045e-09,
+   "offd": 1.0726423289223902e-09,
+   "diag": 8.22361321757481e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-10:451:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 2.391472166780269e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.87291139276514e-09,
+   "offd": 1.5480268737025615e-09,
+   "diag": 4.988450554141482e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-10:411:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 2.2577318250141208e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 6.382650246365647e-09,
+   "offd": 1.3890670620888207e-09,
+   "diag": 1.9927691351077434e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-10:171:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 2.229625949110582e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 6.494951364742933e-09,
+   "offd": 1.38063984966498e-09,
+   "diag": 5.0980139047772e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-14:52:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qaoa-14",
+   "value": 2.1351018778409485e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:378:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 2.1172904375185873e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:738:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 2.033045190244314e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-10:491:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 2.006252424333289e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.803374100011594e-09,
+   "offd": 9.191036148793671e-10,
+   "diag": 3.7949539956414283e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-18:428:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 2.0007920376347412e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:188:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.9999674768691987e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:68:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.952777742668215e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-10:371:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 1.952586228663389e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.447541286867e-09,
+   "offd": 9.736518335299467e-10,
+   "diag": 7.851634473663321e-11,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:175:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.951908199654023e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.22074505139091e-09,
+   "offd": 1.543754138102893e-09,
+   "diag": 6.536387493344424e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-10:531:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 1.9358917499342095e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 5.501739484960264e-09,
+   "offd": 1.0274584585165368e-09,
+   "diag": 1.5480055043235295e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:95:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.9214371256032916e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.132454076750425e-09,
+   "offd": 1.1389110066643686e-09,
+   "diag": 5.077202603331968e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-18:228:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.9188523960957375e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:388:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.915748854037845e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "random:random:572:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "random",
+   "family": "random",
+   "value": 1.904196264912337e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [],
+   "offsets": [],
+   "op": 2.4606708659795055e-09,
+   "offd": 7.151102865355957e-10,
+   "diag": 5.854069770841531e-10,
+   "tol_line": 5.520000000000001e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "random:random:459:pyzx",
+   "tool": "pyzx",
+   "qubits": 7,
+   "kind": "random",
+   "family": "random",
+   "value": 1.9026421209053346e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [],
+   "offsets": [],
+   "op": 2.3713403734204274e-09,
+   "offd": 4.980555808262087e-10,
+   "diag": 4.3452109692146274e-10,
+   "tol_line": 5.29e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-18:538:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.8697823441384696e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:618:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.869238324748456e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:308:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.8553905752426093e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:508:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.8514146577195119e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-05,
+    4.79e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:58:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.8186986025593964e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:108:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.8031626086552926e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:28:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.7904281192875217e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:wstate-18:558:tket-swaps",
+   "tool": "tket-swaps",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "wstate-18",
+   "value": 1.7879166002873455e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:418:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.7666601069408895e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:98:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.7336353512652765e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:498:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.7321439720456514e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:627:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.7104212946116938e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-10:331:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 1.7037895085313907e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.264469806554312e-09,
+   "offd": 1.2454835513637045e-09,
+   "diag": 4.1492633232586233e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "random:random:329:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "random",
+   "family": "random",
+   "value": 1.6987210405084387e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [],
+   "offsets": [],
+   "op": 2.079290775582169e-09,
+   "offd": 5.709154298390832e-10,
+   "diag": 6.322596164237743e-10,
+   "tol_line": 3.87e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-18:628:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.6965717937476056e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:268:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.6951310086150615e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:178:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.6776975102298956e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    9.59e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:578:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.6766822717895852e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:537:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.6760314195854826e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:258:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.658197358745712e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:307:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.6502744738616354e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:298:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.6392727947114447e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-10:251:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 1.6266136518541958e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.225147830265769e-09,
+   "offd": 9.642676124783594e-10,
+   "diag": 2.409358505253945e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:547:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.6258858180812756e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:468:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.6196167962180802e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:17:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.6100469096295978e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.000383
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:668:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.6035219294244946e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.59e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-18:23:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.5877703436006999e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:18:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.5832319086677915e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:457:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.5786428677370094e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:415:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.5559861012826764e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.961690436813649e-09,
+   "offd": 1.0907260681847638e-09,
+   "diag": 2.3604984831243547e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:67:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.550786748568996e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:148:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.5218084431188198e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:497:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.521393363889798e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:377:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.5208193069597272e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:257:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.512103184292586e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:337:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.5079251125097093e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-18:223:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.5061283228165862e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-14:552:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "vqe_two_local-14",
+   "value": 1.5007858702717027e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-18:543:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.4988894721861e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:97:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.4902403748966373e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:107:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.4848970808292115e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-18:588:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.4791874540180887e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:338:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.4769051170182645e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:507:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.4704104975381273e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:215:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.461198934336725e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.646741452322212e-09,
+   "offd": 1.5803307184561503e-09,
+   "diag": 3.079524737522758e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:177:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.4413992626945094e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:227:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.4407811040638742e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:747:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.4207158892380466e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:267:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.4154091548822418e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-10:771:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qaoa-10",
+   "value": 1.415304480764542e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 3.9287903464389926e-09,
+   "offd": 7.269697680811293e-10,
+   "diag": 1.4633047561358125e-10,
+   "tol_line": 1.8600000000000002e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:vqe_two_local-18:353:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "vqe_two_local-18",
+   "value": 1.4140512723128294e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:295:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.407483086569512e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.976669342511289e-09,
+   "offd": 1.2747383870997738e-09,
+   "diag": 2.5423758893323935e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-18:698:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.3908622092405967e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:535:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.387369481577336e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.9173367090667846e-09,
+   "offd": 1.0114773078016225e-09,
+   "diag": 4.0136663414420233e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-18:348:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qpeexact-18",
+   "value": 1.3687572821846802e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:657:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.3537921526218472e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:587:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.3492988922798139e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:387:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.3334193191291815e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-18:343:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.3293590970366507e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-14:102:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qnn-14",
+   "value": 1.325157559347575e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-18:113:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "vqe_two_local-18",
+   "value": 1.3232181792702063e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:658:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.3226744531361026e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-14:552:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "vqe_two_local-14",
+   "value": 1.3223599160673162e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:667:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.3198798647702683e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:217:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.2963218795373296e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:575:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.2834888763926369e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.600988056201286e-09,
+   "offd": 7.068855837904997e-10,
+   "diag": 4.921959232491152e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "random:random:674:pyzx",
+   "tool": "pyzx",
+   "qubits": 7,
+   "kind": "random",
+   "family": "random",
+   "value": 1.2828725493435808e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [],
+   "offsets": [],
+   "op": 2.2622528844558604e-09,
+   "offd": 4.775945755605279e-10,
+   "diag": 1.9331305848116238e-10,
+   "tol_line": 9.100000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:147:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.278693928595558e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:695:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.2766195506316942e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 3.1337064425025516e-09,
+   "offd": 7.524720380099389e-10,
+   "diag": 7.109355440483615e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:57:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.267662718305777e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:577:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.2501410313547426e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qpeexact-14:347:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.250134493845459e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-14:137:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.2427195818950086e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-14:302:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qnn-14",
+   "value": 1.232859953837163e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-14:702:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qnn-14",
+   "value": 1.2253113059963073e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:456:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 1.224861683210356e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 4.162119624950455e-09,
+   "offd": 7.075206358056972e-10,
+   "diag": 1.001568634383843e-09,
+   "tol_line": 5.5e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-10:741:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qnn-10",
+   "value": 1.2241887968074812e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.6622226306296584e-09,
+   "offd": 5.00000000302538e-10,
+   "diag": 1.5186523406048136e-09,
+   "tol_line": 2.9e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-18:463:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.2240301905459683e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:15:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.2020519893885414e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.4884208655735513e-09,
+   "offd": 8.018090220522471e-10,
+   "diag": 3.8710916591872994e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:455:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.1985407155959382e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.3058790185141335e-09,
+   "offd": 6.43686608563866e-10,
+   "diag": 2.3027019063258112e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:495:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.1977446051462019e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.4568740430438574e-09,
+   "offd": 1.0198467490007575e-09,
+   "diag": 3.7860781383276765e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qaoa-6:655:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.1945526713361046e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.966326048228248e-09,
+   "offd": 9.500233002964367e-10,
+   "diag": 3.0372579868883425e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-6:465:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qnn-6",
+   "value": 1.1877207356348233e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.9328500641428413e-09,
+   "offd": 5.000000341194433e-10,
+   "diag": 9.243580849527758e-10,
+   "tol_line": 1.7e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:297:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.1666614815495725e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "random:random:139:pyzx",
+   "tool": "pyzx",
+   "qubits": 7,
+   "kind": "random",
+   "family": "random",
+   "value": 1.1664996576310993e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [],
+   "offsets": [],
+   "op": 1.4174053595637573e-09,
+   "offd": 2.9943122635203426e-10,
+   "diag": 3.2036168766756646e-10,
+   "tol_line": 4.7000000000000005e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:427:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.1511086880154822e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-18:433:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "vqe_two_local-18",
+   "value": 1.118552176052784e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-18:553:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "vqe_two_local-18",
+   "value": 1.1185014919150774e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-10:631:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "vqe_two_local-10",
+   "value": 1.1180340229367983e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.9142158135550703e-09,
+   "offd": 5.000029665199115e-10,
+   "diag": 1.4988108960448711e-15,
+   "tol_line": 0.00175,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-10:621:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qnn-10",
+   "value": 1.1180338328901895e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.7531811963076261e-09,
+   "offd": 4.999999959723952e-10,
+   "diag": 5.000020578215838e-10,
+   "tol_line": 0.00029,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-18:663:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.1179762262376282e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-18:138:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.1173384607090393e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    4.79e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-18:703:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.117052284263903e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-14:342:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qnn-14",
+   "value": 1.11564948591589e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "random:random:47:pyzx",
+   "tool": "pyzx",
+   "qubits": 7,
+   "kind": "random",
+   "family": "random",
+   "value": 1.1003114838628208e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    0.000922
+   ],
+   "offsets": [],
+   "op": 2.058957879475796e-09,
+   "offd": 3.4560178986579086e-10,
+   "diag": 3.2775387266050655e-10,
+   "tol_line": 3.9e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:27:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.0948030641923308e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:135:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.0896576702757966e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.055262269610752e-09,
+   "offd": 6.222376959248743e-10,
+   "diag": 5.238955846426216e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-18:218:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qft-18",
+   "value": 1.0876928068275147e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    2.4e-05,
+    4.79e-05,
+    9.59e-05,
+    9.6e-05,
+    0.0001,
+    0.000192,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:615:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.0783694666278845e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.503043539201989e-09,
+   "offd": 7.506082663717089e-10,
+   "diag": 1.0057616380284097e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-10:666:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qpeexact-10",
+   "value": 1.0608534612467355e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 3.424915538019316e-09,
+   "offd": 8.568940794988406e-10,
+   "diag": 1.2299064713033185e-09,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-10:336:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 1.0606604335561789e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.7073582775165133e-09,
+   "offd": 9.238107545043031e-10,
+   "diag": 1.0002510725828375e-09,
+   "tol_line": 5.5e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:187:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.0525015904241618e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qft-10:416:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qft-10",
+   "value": 1.030483934298499e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.954989982911914e-09,
+   "offd": 6.376442006312509e-10,
+   "diag": 1.2499579316684036e-09,
+   "tol_line": 5.5e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "random:random:44:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "random",
+   "family": "random",
+   "value": 1.028374787131148e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [],
+   "offsets": [],
+   "op": 1.5081097978490453e-09,
+   "offd": 9.644867615915719e-10,
+   "diag": 1.1651960286952548e-10,
+   "tol_line": 3.77e-07,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qpeexact-14:707:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qpeexact-14",
+   "value": 1.026886022873438e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qaoa-6:55:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qaoa-6",
+   "value": 1.0063315491962845e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.1522492391273156e-09,
+   "offd": 9.569568838052212e-10,
+   "diag": 3.089604279539823e-10,
+   "tol_line": 6.000000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-6:105:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qnn-6",
+   "value": 1.0059381761397523e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.4577877451373709e-09,
+   "offd": 5.001571701383245e-10,
+   "diag": 9.571830387593204e-10,
+   "tol_line": 1.7e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-6:305:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qnn-6",
+   "value": 1.0050172092104403e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.4908241697109039e-09,
+   "offd": 9.94442535177088e-10,
+   "diag": 1.1673804017078029e-10,
+   "tol_line": 1.7e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-18:143:pyzx",
+   "tool": "pyzx",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.0049661619175095e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-6:425:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "qnn-6",
+   "value": 1.004959212863479e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    1e-05,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.7837085181475148e-09,
+   "offd": 5.00004486485809e-10,
+   "diag": 6.056181088913088e-10,
+   "tol_line": 1.7e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qft-14:697:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qft-14",
+   "value": 1.0034107608265073e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    9.6e-05,
+    0.0001,
+    0.000383,
+    0.000767
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-14:142:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qnn-14",
+   "value": 1.0033001535165982e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-14:512:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "vqe_two_local-14",
+   "value": 1.0030752724300943e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-14:192:pyzx",
+   "tool": "pyzx",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "vqe_two_local-14",
+   "value": 1.0018564241640817e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-10:421:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qnn-10",
+   "value": 1.001129617456295e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.7373282791013227e-09,
+   "offd": 7.071070401853392e-10,
+   "diag": 5.525141173096414e-10,
+   "tol_line": 2.9e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-10:61:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qnn-10",
+   "value": 1.0007881822137055e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.7363285241047076e-09,
+   "offd": 5.000004633106183e-10,
+   "diag": 5.914571211283874e-10,
+   "tol_line": 2.9e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-18:263:qiskit",
+   "tool": "qiskit",
+   "qubits": 18,
+   "kind": "boundary",
+   "family": "qnn-18",
+   "value": 1.0005745734444627e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:qnn-14:702:qiskit",
+   "tool": "qiskit",
+   "qubits": 14,
+   "kind": "boundary",
+   "family": "qnn-14",
+   "value": 1.0002401429855983e-09,
+   "method": "states",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ]
+  },
+  {
+   "key": "boundary:vqe_two_local-6:595:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "vqe_two_local-6",
+   "value": 1.0000215656650717e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [],
+   "offsets": [
+    1e-09
+   ],
+   "op": 2.0002931360148922e-09,
+   "offd": 4.625758400342085e-10,
+   "diag": 1.5102234697509568e-14,
+   "tol_line": 6.900000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:wstate-10:756:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "wstate-10",
+   "value": 1.000013164963341e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.645144709478363e-09,
+   "offd": 5.011238729010275e-10,
+   "diag": 1.465894250737922e-14,
+   "tol_line": 3.7e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:wstate-10:436:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "wstate-10",
+   "value": 1.0000111403160924e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-09
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.7123242344395178e-09,
+   "offd": 6.88982378118516e-10,
+   "diag": 1.6438157728011704e-14,
+   "tol_line": 3.7e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:vqe_two_local-6:515:pyzx",
+   "tool": "pyzx",
+   "qubits": 6,
+   "kind": "boundary",
+   "family": "vqe_two_local-6",
+   "value": 1.0000088072978903e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.5844139012801208e-09,
+   "offd": 5.190756652000311e-10,
+   "diag": 1.3322796223591084e-14,
+   "tol_line": 6.900000000000001e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:wstate-10:76:pyzx",
+   "tool": "pyzx",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "wstate-10",
+   "value": 1.0000019429767474e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.710183206153773e-09,
+   "offd": 5.000004605502559e-10,
+   "diag": 1.0659810010131787e-14,
+   "tol_line": 3.7e-08,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:vqe_two_local-10:511:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "vqe_two_local-10",
+   "value": 1.0000002175210487e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    1e-05,
+    9.6e-05
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.514708572506799e-09,
+   "offd": 5.000001704344177e-10,
+   "diag": 1.3484189307450473e-15,
+   "tol_line": 0.00175,
+   "rule": "within_tolerance"
+  },
+  {
+   "key": "boundary:qnn-10:301:qiskit",
+   "tool": "qiskit",
+   "qubits": 10,
+   "kind": "boundary",
+   "family": "qnn-10",
+   "value": 1.0000001244461468e-09,
+   "method": "dense",
+   "flip_312": false,
+   "tiny": [
+    1e-12,
+    1e-09,
+    9.6e-05,
+    0.0001
+   ],
+   "offsets": [
+    1e-09
+   ],
+   "op": 1.309741037783603e-09,
+   "offd": 5.000002183614357e-10,
+   "diag": 5.000023966760211e-10,
+   "tol_line": 0.00029,
+   "rule": "within_tolerance"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+qcec 3.12.0
+qcla_com_7 full_rule_step10.qasm equivalent_up_to_global_phase 0.03s
+qcla_adder_10 total_step10.qasm equivalent 0.03s
+gf2^7_mult total_step11.qasm equivalent 0.09s
+gf2^7_mult full_rule_step8.qasm equivalent 0.06s
+adder_8 full_rule_step5.qasm equivalent 0.05s
+gf2^8_mult full_rule_step8.qasm equivalent 0.41s
+qcla_mod_7 total_step7.qasm equivalent 0.08s
+qcla_mod_7 total_step10.qasm equivalent 0.05s
+gf2^9_mult total_step8.qasm equivalent 0.53s
+gf2^10_mult total_step10.qasm equivalent 0.08s

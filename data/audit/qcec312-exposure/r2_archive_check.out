@@ -1,0 +1,17 @@
+pairs 3839, unique keys 3839; checks 3839, unique 3839; same key set: True
+pair files missing: 0
+QCEC versions in checks: Counter({'3.11.0': 3839})
+3.10.2 answers (old): Counter({'equivalent_up_to_global_phase': 3730, 'equivalent': 109})
+3.11.0 table (record: PyZX 585/0/0, Qiskit 1001/0/7, tket no swaps 1115/0/7, tket swaps 1120/0/4):
+  PyZX: confirmed 585, contradicted 0, unconfirmed 0
+  Qiskit: confirmed 1001, contradicted 0, unconfirmed 7
+  tket, no swaps: confirmed 1115, contradicted 0, unconfirmed 7
+  tket, swaps: confirmed 1120, contradicted 0, unconfirmed 4
+run work files (content-addressed): 6242
+normalised pair texts found among the run's checked files: {('original', True): 3839, ('output', True): 3839}
+3.11.0 QCEC seconds: total 14181 s (3.94 h), median 0.07, max 160.6, calls >= 59 s: 59
+  6-10 qubits: n 1835, total 3671 s, median 0.06, max 124.0
+  11-14 qubits: n 723, total 1277 s, median 0.07, max 123.4
+  15-18 qubits: n 751, total 6813 s, median 0.10, max 160.6
+  19-22 qubits: n 530, total 2421 s, median 0.08, max 150.5
+manifest sha256 of the 7,678 pair files (sorted per-file sha256): 4ff2bb6b9084334a7ae7c1b7003840c4aee327abb991a78c29d0ada8809b0328

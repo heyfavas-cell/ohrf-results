@@ -1,0 +1,54 @@
+##### run A 2026-11-05T13:47:32.094Z
+cd /tmp 2>/dev/null; for id in 2411.04104 2605.13929; do echo "== $id"; curl -sL -m 60 "https://arxiv.org/abs/$id" | grep -oE '<title>[^<]*|citation_title" content="[^"]*|citation_date" content="[^"]*' | head -3; done; curl -sL -m 60 "https://api.openalex.org/works?search=quantum%20circuit%20optimization%20equivalence%20checking&filter=from_publication_date:2024-01-01&per-page=25&select=title,doi,publication_year,primary_location" | head -c 3000
+##### run B 2026-11-05T13:47:33.965Z
+cd /tmp 2>/dev/null; for q in "ZX-calculus+circuit+optimization" "reinforcement+learning+quantum+circuit+optimization" "T-count+optimization" "large+language+model+quantum+circuit+optimization" "Pauli+network+synthesis" "diffusion+quantum+circuit+optimization"; do curl -s "http://export.arxiv.org/api/query?search_query=all:${q}&sortBy=submittedDate&max_results=25" | python -c "
+import sys,re
+t=sys.stdin.read()
+for e in t.split('<entry>')[1:]:
+    i=re.search(r'<id>.*?abs/(.*?)</id>',e).group(1); ti=re.search(r'<title>(.*?)</title>',e,re.S).group(1).replace('\n',' ')
+    print(i,ti[:100])
+"; echo ---; done
+##### run B 2026-11-05T13:47:38.407Z
+curl -sS -m 20 "http://export.arxiv.org/api/query?search_query=all:T-count&max_results=3" | head -c 500; echo; curl -sS -m 20 -I https://arxiv.org/abs/2402.14396 | head -3
+##### run A 2026-11-05T13:47:46.416Z
+cd /tmp; q(){ curl -sL -m 60 "http://export.arxiv.org/api/query?search_query=$1&max_results=$2&sortBy=submittedDate&sortOrder=descending" | python -c "
+import sys,re
+t=sys.stdin.read()
+for e in t.split('<entry>')[1:]:
+    i=re.search(r'<id>http://arxiv.org/abs/([^<]*)',e).group(1); ti=re.sub(r'\s+',' ',re.search(r'<title>([^<]*)',e,re.S).group(1)); d=re.search(r'<published>([^<]*)',e).group(1)[:10]
+    print(i,d,ti[:110])
+"; echo ---; }
+q 'all:quantum+AND+all:circuit+AND+all:superoptimization' 15
+q 'all:quantum+AND+all:circuit+AND+all:%22equality+saturation%22' 10
+q 'all:quantum+AND+all:%22circuit+optimization%22+AND+all:%22rewrite%22' 20
+q 'all:quantum+AND+all:%22peephole%22' 15
+q 'all:quantum+AND+all:resynthesis+AND+all:circuit' 15
+##### run B 2026-11-05T13:47:50.246Z
+cat > /tmp/s.py <<'E'
+import sys,re,urllib.request,urllib.parse
+for q in sys.argv[1:]:
+    u="https://export.arxiv.org/api/query?search_query="+urllib.parse.quote(q)+"&sortBy=submittedDate&max_results=30"
+    t=urllib.request.urlopen(u,timeout=30).read().decode()
+    print("##",q)
+    for e in t.split('<entry>')[1:]:
+        i=re.search(r'abs/(.*?)</id>',e).group(1); ti=re.search(r'<title>(.*?)</title>',e,re.S).group(1).replace('\n',' ')
+        if i[:2] in('24','25','26'): print(i,ti[:95])
+E
+python -I /tmp/s.py 'all:"ZX-calculus" AND all:optimization' 'all:"reinforcement learning" AND all:"quantum circuit" AND all:optimization' 'all:"T-count" AND all:optimization' 'all:"language model" AND all:"quantum circuit" AND all:optimization' 'all:Pauli AND all:"circuit synthesis" AND all:Clifford'
+##### run A 2026-11-05T13:47:56.504Z
+cd /tmp; q(){ curl -sL -m 60 "http://export.arxiv.org/api/query?search_query=$1&max_results=$2&sortBy=relevance" | python -c "
+import sys,re
+t=sys.stdin.read()
+for e in t.split('<entry>')[1:]:
+    i=re.search(r'<id>http://arxiv.org/abs/([^<]*)',e).group(1); ti=re.sub(r'\s+',' ',re.search(r'<title>([^<]*)',e,re.S).group(1)); d=re.search(r'<published>([^<]*)',e).group(1)[:10]
+    if d>='2024': print(i,d,ti[:110])
+"; echo ---; }
+q 'all:Quarl+AND+all:quantum' 5
+q 'all:quantum+AND+all:circuit+AND+all:optimization+AND+all:parallel+AND+all:%22optimizer%22' 10
+q 'all:Wisq+OR+all:%22quantum+compilation%22+AND+all:%22optimal%22+AND+all:mapping' 8
+q 'all:Feynman+AND+all:%22phase+folding%22' 8
+q 'all:BQSKit' 10
+q 'all:Qiskit+AND+all:transpiler+AND+all:%22AI%22' 8
+q 'all:tket+AND+all:optimisation+AND+all:circuit' 8
+q 'all:quantum+AND+all:%22rewrite+rules%22+AND+all:%22reinforcement%22' 8
+q 'all:quantum+AND+all:%22ZX%22+AND+all:%22reinforcement%22' 8

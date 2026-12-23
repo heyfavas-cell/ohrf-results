@@ -1,0 +1,26 @@
+frame_index,openalex,publication_date,title,screen,note
+0,W4392305466,2024-01-01,A Reinforcement Learning Environment for Directed Quantum Circuit Synthesis,borderline,RL environment for state-preparation synthesis
+19,W4399851253,2024-06-20,The T-Complexity Costs of Error Correction for Control Flow in Quantum Computation,borderline,Spire: T-complexity of control flow
+23,W4400222461,2024-06-28,Dataflow-Based Optimization for Quantum Intermediate Representation Programs,excluded,"QIR load cleanup, not circuit cost"
+24,W4400259548,2024-07-02,Approximate encoding of quantum states using shallow circuits,borderline,approximate state encoding
+28,W4406261578,2024-09-01,Qsyn: A Developer-Friendly Quantum Circuit Synthesis Framework for NISQ Era and Beyond,borderline,Qsyn
+30,W4406261953,2024-09-15,Circuit Decompositions and Scheduling for Neutral Atom Devices with Limited Local Addressability,borderline,neutral-atom decomposition and scheduling
+50,W4414866468,2025-01-01,A Resource-Virtualized and Hardware-Aware Quantum Compilation Framework for Real Quantum Computing Processors,outside scope,routing or placement (QSteed)
+53,W7155039529,2025-01-01,Scaling quantum compilation with graph rewriting,excluded,a dissertation
+63,W4408832804,2025-03-26,Scalable Pattern Matching in Computation Graphs,excluded,matcher run time only
+69,W4411057614,2025-06-05,QELPS Algorithm: A Novel Dynamic Optimization Technology for Quantum Circuits Scheduling Engineering Problems,outside scope,routing or placement (QELPS)
+73,W4411260222,2025-06-10,MarQSim: Reconciling Determinism and Randomness in Compiler Optimization for Quantum Simulation,borderline,MarQSim
+80,W4414464065,2025-08-07,Qukkos: Measurement-Based Quantum Compilation System,borderline,Qukkos
+86,W4416875604,2025-08-30,QIRopt: An Optimization Method for Quantum Intermediate Representation,excluded,"QIR load cleanup, not circuit cost"
+98,W4415047004,2025-10-12,How to Synthesize Quantum-Circuit Optimizers,excluded,a doctoral-symposium abstract
+109,W7165507585,2026-01-01,Quantum Circuits Synthesis,excluded,a dissertation
+112,W7119541826,2026-01-08,Generating Compilers for Qubit Mapping and Routing,outside scope,routing or placement (generating mapping and routing compilers)
+116,W7125584060,2026-01-21,A Quantum Circuit Optimization Framework for Distributed Quantum Computing,borderline,"DQC optimization framework, no abstract"
+127,W7140699065,2026-03-26,Optimizing Quantum Circuits via Letterplace Ideals,borderline,letterplace ideals
+132,W7166521473,2026-05-18,Joint Optimization of Circuit Transformation and Qubit Mapping for Distributed Quantum Computing,borderline,joint DQC transformation and mapping
+137,W7172442019,2026-06-01,CARL: Crosstalk-Aware Quantum Compilation Based on Reinforcement Learning,outside scope,routing or placement (CARL)
+158,W7214802648,2026-09-27,QBX: A Compiler for 2-local Qubit Hamiltonian Simulation on Quantum Chiplets,borderline,QBX
+171,W7222984489,2026-10-16,Leveraging verifiable structure in quantum circuits to find more efficient compilations with agentic AI,excluded,already excluded by the survey as a benchmark proposal (arXiv 2610.23832)
+181,W7126264138,2026-11-03,Reinforcement learning for adaptive composition of quantum circuit optimisation passes,excluded,a pass autotuner
+186,W7235671944,2026-11-14,Latency-Preserving Rewrites and Translation Validation for Dynamic Quantum Circuits,borderline,qlin: latency-preserving rewrites
+189,W7239402173,2026-11-22,Constraint-Preserving Quantum Circuit Compilation for Graph Independent Sets via Persistent Occupancy Encoding,borderline,independent-set mixer compiler

@@ -1,0 +1,20 @@
+qcec 3.12.0 qiskit 2.6.1 numpy 2.5.5
+| case | output | QCEC 3.12.0 alternating | s | max elt | op norm | Frob/sqrt(N) | max off-diag of rel | max diag phase |
+|---|---|---|---|---|---|---|---|---|
+| TFIM_step_10_4 | total_step10.qasm | not_equivalent | 0.00 | 2.41e-08 | 6.62e-08 | 3.83e-08 | 2.41e-08 | 6.20e-12 |
+| TFIM_step_20_4 | total_step10.qasm | not_equivalent | 0.00 | 1.97e-07 | 5.42e-07 | 3.14e-07 | 1.97e-07 | 6.27e-11 |
+| TFIM_step_30_4 | total_step10.qasm | not_equivalent | 0.00 | 5.26e-08 | 1.24e-07 | 7.66e-08 | 5.25e-08 | 1.28e-10 |
+| TFIM_step_40_4 | total_step10.qasm | not_equivalent | 0.00 | 1.25e-07 | 2.95e-07 | 1.83e-07 | 1.25e-07 | 5.41e-10 |
+| TFIM_step_50_4 | total_step10.qasm | not_equivalent | 0.00 | 2.46e-07 | 5.77e-07 | 3.58e-07 | 2.45e-07 | 1.18e-09 |
+| TFIM_step_60_4 | total_step7.qasm | not_equivalent | 0.00 | 1.49e-07 | 2.98e-07 | 1.83e-07 | 1.49e-07 | 5.15e-10 |
+| TFIM_step_70_4 | total_step7.qasm | not_equivalent | 0.00 | 2.36e-07 | 2.37e-07 | 2.37e-07 | 2.37e-07 | 1.13e-11 |
+| TFIM_step_80_4 | total_step9.qasm | not_equivalent | 0.02 | 1.46e-07 | 1.47e-07 | 1.47e-07 | 1.47e-07 | 1.88e-09 |
+| TFIM_step_100_8 | total_step7.qasm | not_equivalent | 3.31 | 1.51e-07 | 6.30e-07 | 2.78e-07 | 1.50e-07 | 5.46e-09 |
+| TFIM_step_90_4 | total_step5.qasm | equivalent | 0.00 | 2.86e-11 | 2.87e-11 | 1.70e-11 | 1.54e-12 | 2.86e-11 |
+| TFIM_step_100_4 | total_step5.qasm | equivalent | 0.02 | 4.55e-12 | 6.90e-12 | 4.69e-12 | 4.56e-12 | 3.76e-12 |
+#1134 reproducer on 3.12.0: rx 0.00019 not_equivalent
+#1134 reproducer on 3.12.0: rx 0.00021 not_equivalent
+#1134 reproducer on 3.12.0: rz 1e-07 not_equivalent
+#1134 reproducer on 3.12.0: rx 1e-07 not_equivalent
+#1134 reproducer on 3.12.0: rx 3e-08 not_equivalent
+#1134 reproducer on 3.12.0: rx 1e-08 equivalent

@@ -1,0 +1,214 @@
+##### run A 2026-11-05T13:47:32.094Z
+== 2411.04104
+<title>[2411.04104] Optimizing Quantum Circuits, Fast and Slow
+citation_title" content="Optimizing Quantum Circuits, Fast and Slow
+citation_date" content="2024/11/06
+== 2605.13929
+<title>[2605.13929] Linear-Time T-Gate Optimization via Random Abstraction
+citation_title" content="Linear-Time T-Gate Optimization via Random Abstraction
+citation_date" content="2026/05/13
+{"error":"Search temporarily unavailable","message":"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access: https://openalex.org/rest-api."}
+##### run B 2026-11-05T13:47:33.965Z
+---
+---
+---
+---
+---
+---
+##### run B 2026-11-05T13:47:38.407Z
+HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Length: 42735
+##### run A 2026-11-05T13:47:46.416Z
+2204.09033v2 2022-04-19 Quartz: Superoptimization of Quantum Circuits (Extended Version)
+---
+---
+2609.25947v1 2026-09-22 Bridge of $Ψ$'s: Quantum Circuit Optimization with Schrödinger Bridges
+2609.01762v1 2026-09-01 Synthesis of Compact and Expressive Quantum-Circuit Optimizations
+2608.22801v1 2026-08-24 An Exactness Barrier for ZX-Calculus Optimization of Synthesized Clifford+T Circuits
+2607.19059v2 2026-07-21 On the completeness of transformation rules in reversible logic synthesis
+2601.15934v1 2026-01-22 Automated quantum circuit optimization with randomized replacements
+2511.15581v1 2025-11-19 Graph Rewriting Language as a Platform for Quantum Diagrammatic Calculi
+2507.09682v2 2025-07-13 OrQstrator: An AI-Powered Framework for Advanced Quantum Circuit Optimization
+2506.20624v2 2025-06-25 Leveraging Phase Polynomials for Quantum Circuit Optimization
+2504.03429v1 2025-04-04 Optimizing Quantum Circuits via ZX Diagrams using Reinforcement Learning and Graph Neural Networks
+2503.10983v2 2025-03-14 Exhaustive Search for Quantum Circuit Optimization using ZX Calculus
+2311.12772v2 2023-11-21 The T-Complexity Costs of Error Correction for Control Flow in Quantum Computation
+2306.02264v1 2023-06-04 Quantum Circuit Optimization of Arithmetic circuits using ZX Calculus
+2211.09691v3 2022-11-17 Synthesizing Quantum-Circuit Optimizers
+2209.06874v1 2022-09-14 Vanishing 2-Qubit Gates with Non-Simplification ZX-Rules
+2109.06071v1 2021-09-13 Hybrid quantum-classical circuit simplification with the ZX-calculus
+1301.0351v1 2013-01-02 Global Quantum Circuit Optimization
+---
+2604.05317v1 2026-04-07 Square-root Time Atom Reconfiguration Plan for Lattice-shaped Mobile Tweezers
+2602.12831v2 2026-02-13 Optimized Compilation of Logical Clifford Circuits
+2511.18770v1 2025-11-24 HOPPS: Hardware-Aware Optimal Phase Polynomial Synthesis with Blockwise Optimization for Quantum Circuits
+2409.06020v1 2024-09-09 Peephole Optimization for Quantum Approximate Synthesis
+2409.01418v1 2024-09-02 Quantum State Preparation Circuit Optimization Exploiting Don't Cares
+2206.13645v2 2022-06-27 Wide Quantum Circuit Optimization with Topology Aware Synthesis
+2105.02291v2 2021-05-05 Clifford Circuit Optimization with Templates and Symbolic Pauli Gates
+2012.07711v1 2020-12-14 Relaxed Peephole Optimization: A Novel Compiler Optimization for Quantum Circuits
+1909.05270v2 2019-09-11 Exact and practical pattern matching for quantum circuit optimization
+---
+2611.03845v1 2026-11-02 Entanglement-Aware Quantum Circuit Optimization through Globally Optimal Partitioning
+2608.22801v1 2026-08-24 An Exactness Barrier for ZX-Calculus Optimization of Synthesized Clifford+T Circuits
+2607.04462v1 2026-07-05 Noise-Aware Synthesis of Quantum LDPC Encoder Circuits via Two-Sided Hamming Descent
+2606.31791v2 2026-06-30 Context-Verified, Error-Budget-Aware Decomposition Selection for Toffoli Networks
+2510.12430v2 2025-10-14 Neural Guided Sampling for Quantum Circuit Optimization
+2508.04092v2 2025-08-06 A Lazy Resynthesis Approach for Simultaneous T Gate and Two-Qubit Gate Optimization of Quantum Circuits
+2507.09682v2 2025-07-13 OrQstrator: An AI-Powered Framework for Advanced Quantum Circuit Optimization
+2501.06993v2 2025-01-13 QSteed: A Resource-Virtualized and Hardware-Aware Quantum Compilation Framework for Real Quantum Computing Pro
+2411.04104v1 2024-11-06 Optimizing Quantum Circuits, Fast and Slow
+2308.16496v1 2023-08-31 Global Synthesis of CNOT Circuits with Holes
+2302.02003v1 2023-02-03 QContext: Context-Aware Decomposition for Quantum Gates
+---
+##### run B 2026-11-05T13:47:50.246Z
+## all:"ZX-calculus" AND all:optimization
+2611.01890v1 Tensor Contraction with ZX Calculus, a Graph-Theoretic Approach
+2610.03714v1 SpiderCSS: Scalable Fault-Tolerant CSS State Preparation
+2609.19160v1 AlchemQ: Proof-Carrying Quantum Circuit Optimization with Per-Result Equivalence Certificates
+2608.22810v1 Numerical Evaluation of ZX Calculus Optimization for Solovay Kitaev Quantum Circuit Synthesis
+2608.22801v1 An Exactness Barrier for ZX-Calculus Optimization of Synthesized Clifford+T Circuits
+2604.26788v1 A Semantic Quantum Circuit Cache for Scalable and Distributed Quantum-Classical Workflows
+2601.15934v1 Automated quantum circuit optimization with randomized replacements
+2601.08389v1 A dataflow programming framework for linear optical distributed quantum computing
+2512.00682v1 Weighted Projective Line ZX Calculus: Quantized Orbifold Geometry for Quantum Compilation
+2511.22290v1 Untangling Surface Codes: Bridging Braids and Lattice Surgery
+2511.15581v1 Graph Rewriting Language as a Platform for Quantum Diagrammatic Calculi
+2511.13033v1 ZX-DB: A Graph Database for Quantum Circuit Simplification and Rewriting via the ZX-Calculus
+2509.20663v6 A Review on Quantum Circuit Optimization using ZX-Calculus
+2508.04092v2 A Lazy Resynthesis Approach for Simultaneous T Gate and Two-Qubit Gate Optimization of Quantum 
+2507.20694v2 Optimization and Synthesis of Quantum Circuits with Global Gates
+2507.14434v1 Quantum Circuit Optimization Based on Dynamic Grouping and ZX-Calculus for Reducing 2-Qubit Gat
+2505.17713v1 Optimizing State Preparation for Variational Quantum Regression on NISQ Hardware
+2504.03429v1 Optimizing Quantum Circuits via ZX Diagrams using Reinforcement Learning and Graph Neural Netwo
+2503.11494v4 Bridging wire and gate cutting with ZX-calculus
+2503.10983v2 Exhaustive Search for Quantum Circuit Optimization using ZX Calculus
+2411.14448v4 Universal graph representation of stabilizer codes
+2407.10171v1 Qubit-count optimization using ZX-calculus
+2406.01095v2 Application of ZX-calculus to Quantum Architecture Search
+2405.07246v3 ZX Graphical Calculus for Continuous-Variable Quantum Processes
+2405.03804v1 EPOC: A Novel Pulse Generation Framework Incorporating Advanced Synthesis Techniques for Quantu
+2403.18813v1 Equivalence Checking of Quantum Circuits by Model Counting
+2403.11514v1 Measurement-Based Quantum Approximate Optimization
+2403.10964v2 Procedurally Optimised ZX-Diagram Cutting for Efficient T-Decomposition in Classical Simulation
+2401.12877v5 Optimal compilation of parametrised quantum circuits
+## all:"reinforcement learning" AND all:"quantum circuit" AND all:optimization
+2610.09141v1 A Cognitive-Aware QML-CRL Framework for Detecting Affinity and Romance-Investment Fraud
+2610.02403v1 Energy Saving in 5G and Beyond Networks: A Quantum Reinforcement Learning Approach
+2610.01253v1 Context-Aware Error Mitigation Orchestration for Hybrid Quantum Reinforcement Learning on NISQ 
+2610.00945v1 TATVA: A Reinforcement Learning Framework for Quantum Circuit Synthesis
+2609.18655v1 Learning to Program Adaptive Non-Local Observables for Machine Learning
+2609.18219v1 APGEM: Adaptive Policy-Guided Error Mitigation for Quantum Reinforcement Learning on a Real-Wor
+2609.05251v1 A Unified Physics-Aware Quantum Machine Learning Framework across Power GaN HEMTs and Logic Nan
+2608.19103v1 Quantum circuit optimization using deep reinforcement learning: Applications across multiple ga
+2608.06892v1 Architecture-Aware Reinforcement Learning for Communication-Efficient Distributed Quantum Circu
+2607.07554v1 RubriQ: Rubric-Guided Group Relative Policy Optimization for Constraint-Aware Quantum Circuit S
+2607.06230v1 Entanglement as a Structural Complexity Axis: A PAC-Bayesian View of Generalization in Quantum 
+2606.12816v4 Graph Reinforcement Learning for Calibration-Aware Quantum Circuit Routing
+2605.26544v1 Adaptive Shot Allocation for Recursive QAOA via Reinforcement Learning
+2605.22463v1 Reinforcement learning for ion shuttling on trapped-ion quantum computers
+2605.13638v1 CO-MAP: A Reinforcement Learning Approach to the Qubit Allocation Problem
+2605.11375v1 TuniQ: Autotuning Compilation Passes for Quantum Workloads at Scale for Effectiveness and Effic
+2605.10910v1 Equivariant Reinforcement Learning for Clifford Quantum Circuit Synthesis
+2605.07775v2 POETS: Uncertainty-Aware LLM Optimization via Compute-Efficient Policy Ensembles
+2605.02389v1 Rethinking How to Act: Action-Space Engineering for Reinforcement Learning-Based Circuit Routin
+2605.01716v1 Towards Real-time Control of a CartPole System on a Quantum Computer
+2604.21863v2 Replay-buffer engineering for noise-aware quantum circuit optimization
+2604.13812v2 AlphaCNOT: Learning CNOT Minimization with Model-Based Planning
+2604.07951v1 Investigation of Automated Design of Quantum Circuits for Imaginary Time Evolution Methods Usin
+2604.06523v1 Soft-Quantum Algorithms
+2602.24152v3 Advanced Scheduling Strategies for Distributed Quantum Computing Jobs
+2602.16523v1 Reinforcement Learning for Parameterized Quantum State Preparation: A Comparative Study
+2602.15146v2 Beyond Reinforcement Learning: Fast and Scalable Quantum Circuit Synthesis
+2602.13238v2 Securing SIM-Assisted Wireless Networks via Quantum Reinforcement Learning
+2601.18953v1 Reinforcement Learning for Quantum Technology
+2601.17801v1 Quantum reinforcement learning-based active flow control
+## all:"T-count" AND all:optimization
+2610.41912v1 Decentralized Dynamic Stable Matching
+2610.38189v1 Ancilla-free randomized Toffoli gates and the T-count of Boolean oracles
+2610.18589v1 $T$-efficient unitary synthesis via block-sparse Hamiltonian simulation
+2610.12098v1 Nearly Optimal T-Count for Symmetry-Based Quantum State Purification
+2610.04731v1 Sum-of-squares compilation of matrix-model dynamics for NISQ and fault-tolerant hardware
+2610.01024v3 Exact $T$-counts of CCZ layers from an isotropy bound
+2609.16659v2 Approximate synthesis of general single-qubit unitaries over the Clifford+$\sqrt{T}$ gate set
+2609.11153v1 Optimal T-Count for Block Encodings of Fermionic and Spin Hamiltonians
+2609.20854v1 Oracle Synthesis Based on X-Map Decision Diagrams
+2609.19160v1 AlchemQ: Proof-Carrying Quantum Circuit Optimization with Per-Result Equivalence Certificates
+2608.22810v1 Numerical Evaluation of ZX Calculus Optimization for Solovay Kitaev Quantum Circuit Synthesis
+2608.22801v1 An Exactness Barrier for ZX-Calculus Optimization of Synthesized Clifford+T Circuits
+2608.13543v1 Clifford Circuit Synthesis for Distributed Quantum Architectures with Arbitrary Network Topolog
+2608.11563v1 Efficient Quantum Modular Reduction: Crandall reduction and its Fault-tolerant resource analysi
+2608.00414v1 Sparse Quantum State Preparation with Sublinear T-Count
+2607.28260v2 Optimal T Counts under Sparsity: from QROM to State Preparation and Block Encoding
+2607.12907v1 Unitary Synthesis with Near-Optimal T-Count for Near-Clifford Unitaries
+2607.12780v1 When Close Enough Is Not Enough: Autoregressive Drift in Quantum Circuit Synthesis
+2605.29944v2 Quadratic Sums-of-Powers for Fixed-Parameter Tractable Quantum-Circuit Simulation
+2605.21380v2 Modeling and Resource Optimization for Quantum Oracles
+2605.15476v1 Quantum Circuit Synthesis Using an Exact T Library
+2605.13929v2 Linear-Time T-Gate Optimization via Random Abstraction
+2605.09671v1 Optimal Approximation of Single Qubit Rotations within a Quantum Circuit
+2604.21333v1 pygridsynth: A fast numerical tool for ancilla-free Clifford+T synthesis
+2604.13943v1 A Modular and T-Gate Efficient Architecture for Quantum Leading-Zero/One Counter
+2603.29894v2 LLM-Guided Evolutionary Search for Algebraic T-Count Optimization
+2603.18110v2 Improved quantum circuits for division
+2603.14202v3 Multi-qubit controlled gate synthesis without T-count overhead in the small-error limit
+2603.11156v2 Low $T$-count preparation of nuclear eigenstates with tensor networks
+2602.15285v2 Tensor Decomposition for Non-Clifford Gate Minimization
+## all:"language model" AND all:"quantum circuit" AND all:optimization
+2610.22367v1 Discovering state-of-the-art quantum circuits with large language models
+2607.27262v1 LLM-Guided Initialization for Accelerated Hybrid Quantum-Classical Medical Image Classification
+2607.07554v1 RubriQ: Rubric-Guided Group Relative Policy Optimization for Constraint-Aware Quantum Circuit S
+2606.13380v1 An LLM System for Autonomous Variational Quantum Circuit Design
+2605.07775v2 POETS: Uncertainty-Aware LLM Optimization via Compute-Efficient Policy Ensembles
+2602.03466v5 Quantum Circuit Generation via test-time learning with large language models
+2512.12710v1 Practical Hybrid Quantum Language Models with Observable Readout on Real Hardware
+2511.08349v1 Hybrid Quantum-Classical Selective State Space Artificial Intelligence
+2511.01918v2 Superpositional Gradient Descent: Harnessing Quantum Principles for Model Training
+2510.13328v4 Thompson Sampling via Fine-Tuning of LLMs
+2510.00967v1 QUASAR: Quantum Assembly Code Generation Using Tool-Augmented LLMs via Agentic RL
+2508.20134v2 QAgent: An LLM-based Multi-Agent System for Autonomous OpenQASM programming
+2505.06347v2 Scalable Quantum State Preparation via Large-Language-Model-Driven Discovery
+2504.11109v2 Agent-Q: Fine-Tuning Large Language Models for Quantum Circuit Generation and Optimization
+2503.12884v1 Optimizing Ansatz Design in Quantum Generative Adversarial Networks Using Large Language Models
+2405.09644v1 Optimizing Tensor Contraction Paths: A Greedy Algorithm Approach With Improved Cost Functions
+## all:Pauli AND all:"circuit synthesis" AND all:Clifford
+2610.01848v1 Trapdoored Clifford Operators and Applications
+2608.22810v1 Numerical Evaluation of ZX Calculus Optimization for Solovay Kitaev Quantum Circuit Synthesis
+2608.13543v1 Clifford Circuit Synthesis for Distributed Quantum Architectures with Arbitrary Network Topolog
+2606.13811v2 Aligning Quantum Operators with Large Language Models
+2605.15266v1 Synthesis and Optimization of Encoding Circuits for Fault-Tolerant Quantum Computation
+2510.08477v4 Completeness for Fault Equivalence of Clifford ZX Diagrams
+2503.14448v1 Pauli Network Circuit Synthesis with Reinforcement Learning
+2412.06909v1 A generic multi-Pauli compilation framework for limited connectivity
+##### run A 2026-11-05T13:47:56.504Z
+---
+2506.13720v1 2025-06-16 POPQC: Parallel Optimization for Quantum Circuits (Extended Version)
+2410.04252v1 2024-10-05 Lazy Qubit Reordering for Accelerating Parallel State-Vector-based Quantum Circuit Simulation
+2510.00649v1 2025-10-01 Provably Optimal Quantum Circuits with Mixed-Integer Programming
+2404.02951v1 2024-04-03 Surrogate optimization of variational quantum circuits
+---
+2506.10945v1 2025-06-12 Non-Abelian dynamics on a cube: improving quantum compilation through qudit-based simulations
+2412.14976v2 2024-12-19 Quantum Compilation Toolkit for Rydberg Atom Arrays with Implications for Problem Hardness and Quantum Speedup
+2505.16891v2 2025-05-22 Quantum Compiler Design for Qubit Mapping and Routing: A Cross-Architectural Survey of Superconducting, Trappe
+2609.17465v1 2026-09-15 Quantum Compiler Design for Fault-Tolerant Quantum Computing
+2404.18226v1 2024-04-28 A quantum compiler design method by using linear combinations of permutations
+2605.13638v1 2026-05-13 CO-MAP: A Reinforcement Learning Approach to the Qubit Allocation Problem
+---
+2605.13929v2 2026-05-13 Linear-Time T-Gate Optimization via Random Abstraction
+---
+2611.03845v1 2026-11-02 Entanglement-Aware Quantum Circuit Optimization through Globally Optimal Partitioning
+2405.12866v2 2024-05-21 Leveraging Quantum Machine Learning Generalization to Significantly Speed-up Quantum Compilation
+2505.00543v2 2025-05-01 GULPS: Two-Qubit Gate Synthesis via Linear Programming for Heterogeneous Instruction Sets
+2510.12430v2 2025-10-14 Neural Guided Sampling for Quantum Circuit Optimization
+2503.17322v2 2025-03-21 IterTestQ: Assembly-Level, Cross-Platform Testing of Quantum Computing Platforms
+2506.06867v2 2025-06-07 A fidelity-driven approach to quantum circuit partitioning via weighted hypergraphs for noise-resilient comput
+---
+---
+---
+2504.03429v1 2025-04-04 Optimizing Quantum Circuits via ZX Diagrams using Reinforcement Learning and Graph Neural Networks
+---
+2504.03429v1 2025-04-04 Optimizing Quantum Circuits via ZX Diagrams using Reinforcement Learning and Graph Neural Networks
+2406.04992v3 2024-06-07 Relativistic VQE calculations of molecular electric dipole moments on trapped ion quantum hardware
+2603.05391v1 2026-03-05 SpiderCat: Optimal Fault-Tolerant Cat State Preparation
+---
